@@ -1492,7 +1492,7 @@ button { font-family: var(--font); }
 }
 
 .tribe__body h2 {
-  font-size: clamp(40px, 5vw, 64px);
+  font-size: clamp(32px, 3.6vw, 46px);
   line-height: 1.05;
   margin: 0 0 16px;
   color: var(--orange);
