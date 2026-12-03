@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Get the app | Tala Thrive</title>
+<meta name="description" content="Download the Tala Thrive app for culturally matched therapy and coaching, available on the App Store and Google Play.">
+<!-- Device-redirect / QR landing page, not site content: keep it out of search
+     results (the homepage is the indexable entry point) and out of sitemap.xml. -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://talathrive.com/app/">
+<meta property="og:title" content="Get the app | Tala Thrive">
+<meta property="og:description" content="Download the Tala Thrive app, available on the App Store and Google Play.">
+<meta property="og:type" content="website">
+<link rel="icon" href="../assets/img/logo-mark.png">
+<link rel="stylesheet" href="../assets/css/site.css">
+<script>
+/* Smart redirect. GitHub Pages is static, so device detection has to run in the
+   browser. This sits in <head> so phones are sent to their store before the
+   fallback paints. Desktop and unknown devices fall through to the page below.
+   The page HTML is identical for everyone (the branch is per-visitor, on the
+   client), so there is no "a CDN cached one device's redirect" problem. */
+(function () {
+	try {
+		var ua = navigator.userAgent || ''
+		var IOS = 'https://apps.apple.com/app/id6747018959'
+		var ANDROID =
+			'https://play.google.com/store/apps/details?id=com.talathrive.android'
+		// iPadOS reports a Mac User-Agent, so disambiguate it with touch points.
+		var isAndroid = /Android/i.test(ua)
+		var isIOS =
+			/iPhone|iPad|iPod/i.test(ua) ||
+			(/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)
+		if (!isAndroid && !isIOS) return
+		var base = isAndroid ? ANDROID : IOS
+		var incoming = window.location.search ? window.location.search.slice(1) : ''
+		var target = incoming
+			? base + (base.indexOf('?') === -1 ? '?' : '&') + incoming
+			: base
+		window.location.replace(target)
+	} catch (e) {}
+})()
+</script>
+<style>
+	.app-dl {
+		min-height: 100vh;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		background: var(--cream);
+		padding: clamp(24px, 5vw, 64px) var(--gutter);
+	}
+	.app-dl__card {
+		width: 100%;
+		max-width: 480px;
+		text-align: center;
+		color: var(--ink);
+	}
+	.app-dl__brand {
+		display: inline-flex;
+		align-items: center;
+		gap: 10px;
+		margin-bottom: 28px;
+	}
+	.app-dl__card h1 {
+		font-size: clamp(30px, 4vw, 44px);
+		line-height: 1.08;
+		margin: 0 0 12px;
+	}
+	.app-dl__lead {
+		font-size: 18px;
+		line-height: 1.6;
+		margin: 0 auto 28px;
+		max-width: 32ch;
+	}
+	.app-dl__buttons {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: 12px;
+	}
+	.app-dl__qr {
+		margin-top: 36px;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: 10px;
+	}
+	.app-dl__qr img {
+		border-radius: 16px;
+	}
+	.app-dl__qr p {
+		font-size: 14px;
+		color: var(--muted);
+		margin: 0;
+	}
+	@media (min-width: 480px) {
+		.app-dl__buttons {
+			flex-direction: row;
+			justify-content: center;
+		}
+	}
+</style>
+</head>
+<body>
+<main class="app-dl">
+	<div class="app-dl__card">
+		<a class="app-dl__brand" href="../" aria-label="Tala Thrive home">
+			<img src="../assets/img/logo-mark.png" alt="" width="48" height="57">
+			<img src="../assets/img/logo-wordmark.png" alt="Tala Thrive" height="24">
+		</a>
+
+		<h1>Get the Tala Thrive app</h1>
+		<p class="app-dl__lead">
+			Therapy and coaching from practitioners who share your culture, language
+			and lived experience, in your pocket.
+		</p>
+
+		<div class="app-dl__buttons">
+			<a class="btn btn--primary" id="app-dl-ios" href="https://apps.apple.com/app/id6747018959">
+				Download on the App Store
+			</a>
+			<a class="btn btn--primary" id="app-dl-android" href="https://play.google.com/store/apps/details?id=com.talathrive.android">
+				Get it on Google Play
+			</a>
+		</div>
+
+		<div class="app-dl__qr">
+			<img src="../assets/img/app-qr.png" alt="QR code linking to talathrive.com/app" width="150" height="150">
+			<p>On a laptop? Scan to open this page on your phone.</p>
+		</div>
+	</div>
+</main>
+<script>
+/* Carry any ?utm_source=... onto the visible store buttons too, so desktop
+   clicks are attributed the same way as the automatic mobile redirect. */
+(function () {
+	try {
+		var incoming = window.location.search ? window.location.search.slice(1) : ''
+		if (!incoming) return
+		;['app-dl-ios', 'app-dl-android'].forEach(function (id) {
+			var a = document.getElementById(id)
+			if (!a) return
+			a.href += (a.href.indexOf('?') === -1 ? '?' : '&') + incoming
+		})
+	} catch (e) {}
+})()
+</script>
+</body>
+</html>

@@ -14,7 +14,7 @@ Scope: `*.html`, `*.js`, `*.css`, `*.xml`, `*.txt` under the repo root, excludin
 `_cf_article_preview/`, `_cf_native_articles_preview/`, `_cf_articles_static_preview/`, `README.md` and this file. Own canonical and
 sitemap URLs are listed last for completeness; they are not outbound links.
 
-141 distinct URLs, 936 occurrences, generated from `948c6f7`.
+143 distinct URLs, 941 occurrences, generated from `ac74a6a`.
 
 
 ## App (platform)
@@ -52,8 +52,9 @@ the marketing site, and old apex app paths are bridged by `404.html`.
 
 | URL | Uses | Files |
 |---|---|---|
+| `https://apps.apple.com/app/id6747018959` | 2 | `app/index.html` |
 | `https://apps.apple.com/app/tala-thrive/id6747018959` | 1 | `index.html` |
-| `https://play.google.com/store/apps/details?id=com.talathrive.android` | 1 | `index.html` |
+| `https://play.google.com/store/apps/details?id=com.talathrive.android` | 3 | `app/index.html`, `index.html` |
 
 ## Social
 
@@ -146,6 +147,7 @@ also served at the GitHub Pages project URL, which `404.html` handles at runtime
 | `https://talathrive.com/404.html` | 1 | `404.html` |
 | `https://talathrive.com/about/` | 2 | `about/index.html`, `sitemap.xml` |
 | `https://talathrive.com/accessibility/` | 2 | `accessibility/index.html`, `sitemap.xml` |
+| `https://talathrive.com/app/` | 1 | `app/index.html` |
 | `https://talathrive.com/assets/img/stories/0cFvoQ3c5vr7M9xpaagnN72XuMw.png` | 1 | `stories/integrating-faith-and-therapy-the-role-of-spirituality-in-mental-health/index.html` |
 | `https://talathrive.com/assets/img/stories/1V8WUHpXNVS0hgLj2m7N4FNKU.png` | 1 | `stories/elder-daughter-syndrome/index.html` |
 | `https://talathrive.com/assets/img/stories/2ZtuvH1RzlOAfZFAY3doB9CdFeM.png` | 1 | `stories/the-power-of-speaking-up/index.html` |
