@@ -14,7 +14,7 @@ Scope: `*.html`, `*.js`, `*.css`, `*.xml`, `*.txt` under the repo root, excludin
 `_cf_article_preview/`, `_cf_native_articles_preview/`, `_cf_articles_static_preview/`, `README.md` and this file. Own canonical and
 sitemap URLs are listed last for completeness; they are not outbound links.
 
-143 distinct URLs, 941 occurrences, generated from `ac74a6a`.
+145 distinct URLs, 944 occurrences, generated from `45c47a1`.
 
 
 ## App (platform)
@@ -124,6 +124,7 @@ the marketing site, and old apex app paths are bridged by `404.html`.
 | URL | Uses | Files |
 |---|---|---|
 | `https://amp.theguardian.com/culture/2021/aug/21/david-harewood-homeland-racism-psychosis-close-to-death` | 1 | `stories/honouring-black-history-month-a-spotlight-on-mental-health-for-black-communities/index.html` |
+| `https://hcc.vic.gov.au/` | 1 | `privacy-policy/index.html` |
 | `https://ico.org.uk/` | 1 | `privacy-policy/index.html` |
 | `https://nationaltoday.com/forgiveness-day/#:~:text=Forgiveness%20Day%20is%20celebrated%20on,of%20Christ&#x27;s%20Ambassadors%20` | 2 | `stories/generational-trauma-forgiveness/index.html` |
 | `https://nationaltoday.com/national-wellness-month/` | 1 | `stories/rest-relaxation/index.html` |
@@ -131,6 +132,7 @@ the marketing site, and old apex app paths are bridged by `404.html`.
 | `https://www.axa.co.uk/newsroom/media-releases/2023/the-true-cost-of-running-on-empty-work-related-stress-costing-uk-economy-28bn-a-year/?fbclid=IwAR3rGGsnwuLrb3KEFz2dnCaOr4U58ISMks3EL-bT19fJZdKp_TnN4SCylMk&amp;utm_source=chatgpt.com` | 1 | `stories/how-to-manage-stress-this-stress-awareness-month/index.html` |
 | `https://www.ethnicity-facts-figures.service.gov.uk/health/mental-health/detentions-under-the-mental-health-act/latest#:~:text=` | 1 | `stories/honouring-black-history-month-a-spotlight-on-mental-health-for-black-communities/index.html` |
 | `https://www.loc.gov/lgbt-pride-month/` | 1 | `stories/lgbtqia-mental-health/index.html` |
+| `https://www.oaic.gov.au/` | 2 | `privacy-policy/index.html` |
 | `https://www.prestigeonline.com/th/lifestyle/wellness/dry-january-celebrities-who-dont-drink-zendaya-blake-lively-robert-downey-jr/` | 1 | `stories/dry-january-a-fresh-start-for-your-body-and-mind/index.html` |
 | `https://www.priorygroup.com/mental-health/stress-treatment/stress-statistics?utm_source=chatgpt.com` | 1 | `stories/how-to-manage-stress-this-stress-awareness-month/index.html` |
 | `https://www.ruok.org.au/` | 2 | `stories/r-u-ok-when-was-the-last-time-someone-asked-you-this/index.html` |
