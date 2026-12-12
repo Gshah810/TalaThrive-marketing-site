@@ -1,0 +1,17 @@
+# Dependabot version updates. The site itself has no package dependencies
+# (GitHub Pages serves the files as-is), so the only thing to track is the
+# GitHub Actions used by the CI workflows in .github/workflows/.
+# Note: the Playwright version pinned in mlai-articles-verification.yml is
+# installed by a `pip install` command, which Dependabot cannot see. Bump it by hand.
+version: 2
+updates:
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "monthly"
+    groups:
+      github-actions:
+        patterns:
+          - "*"
+    commit-message:
+      prefix: "ci"
