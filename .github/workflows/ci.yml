@@ -16,6 +16,6 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Check links, sitemap, header/footer, HTML balance and LINKS.md
         run: python3 scripts/check_site.py
