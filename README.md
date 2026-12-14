@@ -260,7 +260,8 @@ the font files (see below). That is fine for a marketing site, but do not commit
 API keys, draft pricing, or internal documents here.
 
 **Usage limits** are soft and generous: 1 GB repository, 100 GB bandwidth a month,
-10 builds an hour. This site is about 1 MB in total, so none of them will bind.
+10 builds an hour. This site is about 25 MB in total, about 21 MB of it the Stories
+cover images in `assets/img/stories/`, so none of them will bind.
 
 ---
 
@@ -279,7 +280,9 @@ that instead.
 Everything else, the logo, the hero portrait, the three practitioner photographs,
 the app screenshots, the press logos, the onboarding illustrations, every Stories
 cover image (`assets/img/stories/`) and the Unsplash stock photography on the
-homepage and `/practitioners/`, is stored locally in `assets/img/` and optimised.
+homepage and `/practitioners/`, is stored locally in `assets/img/`. All of it is
+sized for the page except the Stories covers, which are still the full-resolution
+originals (see the page weight note at the end).
 Nothing on this site loads from Framer's CDN or Unsplash's image CDN any more,
 so a visitor's browser never contacts either. Keep it that way: save a new stock
 photo into `assets/img/` rather than hotlinking it.
@@ -300,4 +303,10 @@ Carried over from the design work and verified in this build:
 - No horizontal scroll at any width from 320 px to 1920 px, on any page.
 - The About Us video is a click-to-load facade, so YouTube's player and cookies
   only arrive if someone presses play.
-- Total page weight is roughly 600 KB of local assets across the whole site.
+- Page weight, counting only this site's own files once the page has been scrolled
+  to the end (measured December 2026): about 0.75 MB for the homepage on a standard
+  screen and 0.95 MB on a high-density one, 0.55 MB for `/practitioners/` and 0.3 MB
+  for `/about/`. `/stories/` is the outlier at about 18 MB, almost all of it the
+  cover images, some of which are camera originals up to 6000 px wide and 5 MB.
+  Shrinking them would help most, but keep their filenames: the platform scrapes
+  them from the card markup for the mobile app (see `CLAUDE.md`).
