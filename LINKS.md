@@ -14,7 +14,7 @@ Scope: `*.html`, `*.js`, `*.css`, `*.xml`, `*.txt` under the repo root, excludin
 `_cf_article_preview/`, `_cf_native_articles_preview/`, `_cf_articles_static_preview/`, `README.md` and this file. Own canonical and
 sitemap URLs are listed last for completeness; they are not outbound links.
 
-145 distinct URLs, 944 occurrences, generated from `0843783`.
+125 distinct URLs, 922 occurrences, generated from `f9193bc`.
 
 
 ## App (platform)
@@ -72,31 +72,6 @@ the marketing site, and old apex app paths are bridged by `404.html`.
 | `https://img.youtube.com/vi/og1_VMJYBCY/maxresdefault.jpg` | 1 | `about/index.html` |
 | `https://www.youtube-nocookie.com/embed/og1_VMJYBCY?start=1&autoplay=1&rel=0` | 1 | `assets/js/site.js` |
 | `https://www.youtube.com/watch?v=ZHN8A8Dr660` | 1 | `stories/dry-january-a-fresh-start-for-your-body-and-mind/index.html` |
-
-## Third-party imagery (not owned, hotlinked)
-
-| URL | Uses | Files |
-|---|---|---|
-| `https://images.unsplash.com/photo-1461468611824-46457c0e11fd?w=1200&amp;h=720&amp;fit=crop&amp;crop=faces&amp;auto=format` | 1 | `index.html` |
-| `https://images.unsplash.com/photo-1461468611824-46457c0e11fd?w=1600&amp;h=960&amp;fit=crop&amp;crop=faces&amp;auto=format` | 1 | `index.html` |
-| `https://images.unsplash.com/photo-1461468611824-46457c0e11fd?w=1800&amp;h=1080&amp;fit=crop&amp;crop=faces&amp;auto=format` | 1 | `index.html` |
-| `https://images.unsplash.com/photo-1461468611824-46457c0e11fd?w=400&amp;h=240&amp;fit=crop&amp;crop=faces&amp;auto=format` | 1 | `index.html` |
-| `https://images.unsplash.com/photo-1461468611824-46457c0e11fd?w=600&amp;h=360&amp;fit=crop&amp;crop=faces&amp;auto=format` | 1 | `index.html` |
-| `https://images.unsplash.com/photo-1461468611824-46457c0e11fd?w=800&amp;h=480&amp;fit=crop&amp;crop=faces&amp;auto=format` | 2 | `index.html` |
-| `https://images.unsplash.com/photo-1499750310107-5fef28a66643?w=700&amp;h=440&amp;fit=crop&amp;auto=format` | 1 | `practitioners/index.html` |
-| `https://images.unsplash.com/photo-1507152832244-10d45c7eda57?w=80&amp;h=80&amp;fit=crop&amp;auto=format` | 1 | `index.html` |
-| `https://images.unsplash.com/photo-1521737604893-d14cc237f11d?w=700&amp;h=440&amp;fit=crop&amp;auto=format` | 1 | `practitioners/index.html` |
-| `https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?w=700&amp;h=440&amp;fit=crop&amp;auto=format` | 1 | `practitioners/index.html` |
-| `https://images.unsplash.com/photo-1572021335469-31706a17aaef?w=1200&amp;h=720&amp;fit=crop&amp;crop=faces&amp;auto=format` | 1 | `index.html` |
-| `https://images.unsplash.com/photo-1572021335469-31706a17aaef?w=1600&amp;h=960&amp;fit=crop&amp;crop=faces&amp;auto=format` | 1 | `index.html` |
-| `https://images.unsplash.com/photo-1572021335469-31706a17aaef?w=1800&amp;h=1080&amp;fit=crop&amp;crop=faces&amp;auto=format` | 1 | `index.html` |
-| `https://images.unsplash.com/photo-1572021335469-31706a17aaef?w=400&amp;h=240&amp;fit=crop&amp;crop=faces&amp;auto=format` | 1 | `index.html` |
-| `https://images.unsplash.com/photo-1572021335469-31706a17aaef?w=600&amp;h=360&amp;fit=crop&amp;crop=faces&amp;auto=format` | 1 | `index.html` |
-| `https://images.unsplash.com/photo-1572021335469-31706a17aaef?w=800&amp;h=480&amp;fit=crop&amp;crop=faces&amp;auto=format` | 2 | `index.html` |
-| `https://images.unsplash.com/photo-1611432579699-484f7990b127?w=80&amp;h=80&amp;fit=crop&amp;auto=format` | 1 | `index.html` |
-| `https://images.unsplash.com/photo-1644945581699-3cbed4b3fe8b?w=1400&amp;h=700&amp;fit=crop&amp;auto=format` | 1 | `index.html` |
-| `https://images.unsplash.com/photo-1656473031961-9d5d9ee19f40?w=80&amp;h=80&amp;fit=crop&amp;auto=format` | 1 | `index.html` |
-| `https://images.unsplash.com/photo-1662850886700-4ec19bd30d11?w=80&amp;h=80&amp;fit=crop&amp;auto=format` | 1 | `index.html` |
 
 ## Klaviyo
 

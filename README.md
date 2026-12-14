@@ -274,13 +274,15 @@ hosting. If it does not, delete the two `@font-face` blocks at the top of
 system names **Outfit** as the approved substitute if you would rather self-host
 that instead.
 
-**2. External images.** Some photography still hotlinks to `images.unsplash.com`
-and `shop.talathrive.com` (product photography). They load fine, but they are
-outside your control and outside this repository. Everything the brand actually
-owns, the logo, the hero portrait, the three practitioner photographs, the app
-screenshots, the press logos, the onboarding illustrations and every Stories cover
-image (`assets/img/stories/`), is stored locally in `assets/img/` and optimised.
-Nothing on this site loads from Framer's CDN any more.
+**2. External images.** Product photography still hotlinks to
+`shop.talathrive.com`. It loads fine, but it is outside this repository.
+Everything else, the logo, the hero portrait, the three practitioner photographs,
+the app screenshots, the press logos, the onboarding illustrations, every Stories
+cover image (`assets/img/stories/`) and the Unsplash stock photography on the
+homepage and `/practitioners/`, is stored locally in `assets/img/` and optimised.
+Nothing on this site loads from Framer's CDN or Unsplash's image CDN any more,
+so a visitor's browser never contacts either. Keep it that way: save a new stock
+photo into `assets/img/` rather than hotlinking it.
 
 ---
 
