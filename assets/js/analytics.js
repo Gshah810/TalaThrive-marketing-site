@@ -24,6 +24,25 @@
    until marketing consent is explicitly granted. Nothing on the site grants it
    yet, so the pixel is currently inert by design; wiring a cookie banner to
    window.ttSetMarketingConsent is what turns it on.
+
+   Analytics off (TAL-1587): the mobile app lets customers switch usage
+   analytics off, and opens pages of this site (privacy policy, terms,
+   stories) in an in-app browser. For those customers it adds
+   ?tt_analytics=off to the URL. When this file sees that marker it loads
+   nothing at all: no GA4, no PostHog, and never the Meta Pixel, even if
+   marketing consent was granted earlier or is granted on the page.
+     - The marker is remembered in sessionStorage (tt_analytics_off), so links
+       followed inside the same in-app browser stay off too, and the param is
+       removed from the address bar so it is not shared or bookmarked.
+       sessionStorage, not localStorage: the in-app browser's localStorage
+       survives app restarts and would keep the site off after the customer
+       switches analytics back on, whereas each new in-app browser starts a
+       fresh session. If storage is blocked, the marker covers that page only.
+     - No cookie banner: ttMarketingConsentState() reports 'denied', so the
+       banner in site.js never shows. Its only choice (Meta advertising) would
+       do nothing here, and its "we measure visits" text would be untrue.
+   The ttTrack and consent helpers stay defined either way, because site.js
+   calls them; with nothing loaded they simply do nothing.
    ========================================================================== */
 
 (function () {
@@ -53,6 +72,56 @@
   // forever and their "no" is never recorded. Change the key in both files.
   var MARKETING_CONSENT_KEY = 'tt_marketing_consent';
 
+  // The app's "analytics off" marker, see the header comment.
+  var ANALYTICS_OFF_PARAM = 'tt_analytics';
+  var ANALYTICS_OFF_KEY = 'tt_analytics_off';
+
+  /* ------------------------------------------------------------------------
+     Analytics off marker
+     Runs first, so nothing below loads for a customer who switched analytics
+     off in the app. Reads ?tt_analytics=off, remembers it for the rest of
+     this browser session, and takes only that param out of the address bar,
+     keeping every other param (campaign tags) and the hash exactly as they
+     were written.
+     ---------------------------------------------------------------------- */
+
+  var analyticsOff = (function () {
+    var fromUrl = false;
+    try {
+      fromUrl = new URLSearchParams(window.location.search).get(ANALYTICS_OFF_PARAM) === 'off';
+    } catch (e) { /* no URLSearchParams: fall back to the stored flag */ }
+
+    if (fromUrl) {
+      try {
+        sessionStorage.setItem(ANALYTICS_OFF_KEY, '1');
+      } catch (e) { /* storage blocked: the param still covers this page */ }
+
+      try {
+        // Filter the raw pieces rather than re-serialising, so the other
+        // params keep their original encoding.
+        var kept = [];
+        var pieces = window.location.search.replace(/^\?/, '').split('&');
+        for (var i = 0; i < pieces.length; i++) {
+          if (!pieces[i]) continue;
+          var key = pieces[i].split('=')[0];
+          try { key = decodeURIComponent(key.replace(/\+/g, ' ')); } catch (e) { /* keep raw */ }
+          if (key !== ANALYTICS_OFF_PARAM) kept.push(pieces[i]);
+        }
+        window.history.replaceState(
+          window.history.state, '',
+          window.location.pathname + (kept.length ? '?' + kept.join('&') : '') + window.location.hash
+        );
+      } catch (e) { /* the address bar is cosmetic: never break the page */ }
+      return true;
+    }
+
+    try {
+      return sessionStorage.getItem(ANALYTICS_OFF_KEY) === '1';
+    } catch (e) {
+      return false;
+    }
+  })();
+
   /* ------------------------------------------------------------------------
      Google Analytics 4
      Standard gtag loader. surface is set as a user property so it rides along
@@ -60,7 +129,7 @@
      from the product app inside the shared property as a second signal.
      ---------------------------------------------------------------------- */
 
-  (function loadGa4() {
+  if (!analyticsOff) (function loadGa4() {
     var s = document.createElement('script');
     s.async = true;
     s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA4_ID;
@@ -86,19 +155,21 @@
      creating person profiles until they are actually identified.
      ---------------------------------------------------------------------- */
 
-  !function (t, e) { var o, n, p, r; e.__SV || (window.posthog = e, e._i = [], e.init = function (i, s, a) { function g(t, e) { var o = e.split("."); 2 == o.length && (t = t[o[0]], e = o[1]), t[e] = function () { t.push([e].concat(Array.prototype.slice.call(arguments, 0))) } } (p = t.createElement("script")).type = "text/javascript", p.crossOrigin = "anonymous", p.async = !0, p.src = s.api_host.replace(".i.posthog.com", "-assets.i.posthog.com") + "/static/array.js", (r = t.getElementsByTagName("script")[0]).parentNode.insertBefore(p, r); var u = e; for (void 0 !== a ? u = e[a] = [] : a = "posthog", u.people = u.people || [], u.toString = function (t) { var e = "posthog"; return "posthog" !== a && (e += "." + a), t || (e += " (stub)"), e }, u.people.toString = function () { return u.toString(1) + ".people (stub)" }, o = "init capture register register_once register_for_session unregister unregister_for_session getFeatureFlag getFeatureFlagPayload isFeatureEnabled reloadFeatureFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onFeatureFlags onSessionId getSurveys getActiveMatchingSurveys renderSurvey canRenderSurvey getNextSurveyStep identify setPersonProperties group resetGroups setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags reset get_distinct_id getGroups get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted captureException loadToolbar get_property getSessionProperty createPersonProfile opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing clear_opt_in_out_capturing debug getPageViewId captureTraceFeedback captureTraceMetric".split(" "), n = 0; n < o.length; n++)g(u, o[n]); e._i.push([i, s, a]) }, e.__SV = 1) }(document, window.posthog || []);
+  if (!analyticsOff) {
+    !function (t, e) { var o, n, p, r; e.__SV || (window.posthog = e, e._i = [], e.init = function (i, s, a) { function g(t, e) { var o = e.split("."); 2 == o.length && (t = t[o[0]], e = o[1]), t[e] = function () { t.push([e].concat(Array.prototype.slice.call(arguments, 0))) } } (p = t.createElement("script")).type = "text/javascript", p.crossOrigin = "anonymous", p.async = !0, p.src = s.api_host.replace(".i.posthog.com", "-assets.i.posthog.com") + "/static/array.js", (r = t.getElementsByTagName("script")[0]).parentNode.insertBefore(p, r); var u = e; for (void 0 !== a ? u = e[a] = [] : a = "posthog", u.people = u.people || [], u.toString = function (t) { var e = "posthog"; return "posthog" !== a && (e += "." + a), t || (e += " (stub)"), e }, u.people.toString = function () { return u.toString(1) + ".people (stub)" }, o = "init capture register register_once register_for_session unregister unregister_for_session getFeatureFlag getFeatureFlagPayload isFeatureEnabled reloadFeatureFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onFeatureFlags onSessionId getSurveys getActiveMatchingSurveys renderSurvey canRenderSurvey getNextSurveyStep identify setPersonProperties group resetGroups setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags reset get_distinct_id getGroups get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted captureException loadToolbar get_property getSessionProperty createPersonProfile opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing clear_opt_in_out_capturing debug getPageViewId captureTraceFeedback captureTraceMetric".split(" "), n = 0; n < o.length; n++)g(u, o[n]); e._i.push([i, s, a]) }, e.__SV = 1) }(document, window.posthog || []);
 
-  window.posthog.init(POSTHOG_KEY, {
-    api_host: POSTHOG_HOST,
-    person_profiles: 'identified_only',
-    disable_session_recording: true,
-    disable_surveys: true,
-    autocapture: false,
-    capture_pageview: true,
-    capture_pageleave: true,
-    capture_performance: { web_vitals: true },
-    loaded: function (ph) { ph.register({ surface: SURFACE }); }
-  });
+    window.posthog.init(POSTHOG_KEY, {
+      api_host: POSTHOG_HOST,
+      person_profiles: 'identified_only',
+      disable_session_recording: true,
+      disable_surveys: true,
+      autocapture: false,
+      capture_pageview: true,
+      capture_pageleave: true,
+      capture_performance: { web_vitals: true },
+      loaded: function (ph) { ph.register({ surface: SURFACE }); }
+    });
+  }
 
   /* ------------------------------------------------------------------------
      Meta Pixel — consent gated
@@ -127,6 +198,7 @@
   }
 
   function hasMarketingConsent() {
+    if (analyticsOff) return false;   // the pixel never loads when off
     try {
       return localStorage.getItem(MARKETING_CONSENT_KEY) === 'granted';
     } catch (e) {
@@ -135,7 +207,7 @@
   }
 
   function loadMetaPixel() {
-    if (metaPixelLoaded || !metaPixelConfigured()) return;
+    if (analyticsOff || metaPixelLoaded || !metaPixelConfigured()) return;
     metaPixelLoaded = true;
 
     /* Official Meta Pixel base code. Defines the fbq stub and queue, then
@@ -158,6 +230,9 @@
   // Three-state read for the banner: it must distinguish "declined" from
   // "not yet asked", and only show itself for the latter.
   window.ttMarketingConsentState = function () {
+    // Analytics off: report a decision so the banner never shows. Its only
+    // choice would do nothing on this page.
+    if (analyticsOff) return 'denied';
     try {
       var v = localStorage.getItem(MARKETING_CONSENT_KEY);
       return v === 'granted' || v === 'denied' ? v : 'unset';
