@@ -2,7 +2,10 @@
 # (GitHub Pages serves the files as-is), so the only thing to track is the
 # GitHub Actions used by the CI workflows in .github/workflows/.
 # Note: the Playwright version pinned in mlai-articles-verification.yml is
-# installed by a `pip install` command, which Dependabot cannot see. Bump it by hand.
+# installed by a `pip install` command, which Dependabot cannot see. Do not bump
+# it by hand either: .mlai/articles-verification.py refuses any other version,
+# and that script is managed by the MLAI vendor's bot, which checks its hash.
+# A new Playwright version has to come from MLAI as an updated verifier.
 version: 2
 updates:
   - package-ecosystem: "github-actions"
