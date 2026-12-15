@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Regenerate LINKS.md: every absolute outbound URL in the served files, grouped by destination."""
-import os, re, collections, subprocess
+import os, re, collections
 
 ROOT = os.getcwd()
 SKIP_DIRS = {'.git', 'design-source', 'design_handoff', 'scripts', '.content-factory', '_cf_article_preview', '_cf_native_articles_preview', '_cf_articles_static_preview'}
@@ -58,7 +58,6 @@ def fmt_files(fc):
         return ', '.join(parts)
     return ', '.join(f'`{f}`' for f in fs)
 
-sha = subprocess.run(['git', 'rev-parse', '--short', 'HEAD'], capture_output=True, text=True).stdout.strip()
 out = []
 out.append('# Outbound links\n')
 out.append('Every absolute URL the served files point at, and where it lives. Changing a')
@@ -72,7 +71,9 @@ out.append('`design-source/`, `design_handoff/`, `scripts/`, `.content-factory/`
 out.append('`_cf_article_preview/`, `_cf_native_articles_preview/`, `_cf_articles_static_preview/`, `README.md` and this file. Own canonical and')
 out.append('sitemap URLs are listed last for completeness; they are not outbound links.\n')
 total = sum(sum(c.values()) for c in counts.values())
-out.append(f'{len(counts)} distinct URLs, {total} occurrences, generated from `{sha}`.\n')
+# No commit hash here: committing LINKS.md makes a new commit, so a recorded
+# hash is stale the moment it lands, and check_site.py could never verify it.
+out.append(f'{len(counts)} distinct URLs, {total} occurrences.\n')
 for g in ORDER:
     if g not in groups: continue
     out.append(f'\n## {g}\n')
