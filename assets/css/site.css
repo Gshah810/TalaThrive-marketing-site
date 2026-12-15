@@ -32,48 +32,100 @@
    -------------------------------------------------------------------------- */
 
 :root {
+  /* ---- Colour — palette (00-foundations.md §1). Hex is authoritative. ---- */
   /* Brand */
-  --orange: #E96F0C;
-  --orange-dark: #BD5B00;
-  --orange-200: #F6C59E;
-  --peach: #FFB36C;
+  --orange: #E96F0C;        /* Brand orange — primary buttons, accents, links, promo */
+  --orange-dark: #BD5B00;   /* Orange dark — link hover, step-badge text, gift-card accent */
+  --peach: #FFB36C;         /* Peach — step badges, selected chips, SignUp panel */
+  --peach-light: #F6C59E;   /* Peach light — closed FAQ indicator, image placeholders */
+  --orange-200: #F6C59E;    /* legacy alias of --peach-light */
 
   /* Cream scale */
-  --cream: #F6EBD8;
-  --cream-100: #F9F2E6;
-  --cream-50: #FCF8F1;
+  --cream: #F6EBD8;         /* Cream — alternating section bg, footer, secondary buttons */
+  --cream-light: #F9F2E6;   /* Cream light — info tags, quiet chips, hover fills */
+  --cream-100: #F9F2E6;     /* legacy alias of --cream-light */
+  --cream-50: #FCF8F1;      /* extra tint (local) */
+  --white: #FFFFFF;         /* Page background, cards */
 
   /* Text — the whole site runs on this deep brown */
-  --ink: #3B2007;
-  --brown: #522F14;
-  --brown-deep: #371B34;
-  --muted: #6B6B70;
-  --caption: #8A6A4A;
+  --ink: #3B2007;           /* Ink brown — all body + heading text sitewide */
+  --brown-mid: #654431;     /* Brown mid — footer link and body text */
+  --brown: #522F14;         /* Brown deep — info-tag text, "For Businesses" badge */
+  --brown-soft: #8A6A4A;    /* Brown soft — timestamps, trust strip, dividers, "or" */
+  --caption: #8A6A4A;       /* legacy alias of --brown-soft */
+  --mute-grey: #838388;     /* Mute grey — dates, meta, disabled/secondary, cancel */
+  --grey-text: #6B6B70;     /* Grey text — chart labels, sources, inactive tabs */
+  --muted: #6B6B70;         /* legacy alias of --grey-text */
 
-  /* Lines */
-  --border-cream: #E4D8C4;
-  --line: #B2B2B5;
-  --hairline: rgba(8, 7, 23, 0.08);
+  /* State */
+  --forest: #1B3F37;        /* Forest green — in-stock, added-to-cart, order confirmed */
 
-  /* Geometry */
-  --radius-card: 20px;
-  --radius-round: 24px;
-  --radius-soft: 28px;
-  --radius-pill: 9999px;
+  /* Lines, borders and dividers */
+  --border-cream: #E4D8C4;                 /* Input borders, outlined buttons, light dividers */
+  --line: #B2B2B5;                         /* Outlined-button border (alt) */
+  --hairline-white: rgba(8, 7, 23, 0.07);  /* Hairline on white */
+  --hairline: rgba(8, 7, 23, 0.08);        /* Divider in lists / FAQ */
+  --divider-cream: rgba(59, 32, 7, 0.12);  /* Divider on cream */
+  --divider-menu: rgba(8, 7, 23, 0.06);    /* Divider in mobile menu */
+  --trust-rule: rgba(138, 106, 74, 0.28);  /* Trust strip rule */
 
-  /* Elevation */
-  --shadow-card: 0 6px 24px rgba(8, 7, 23, 0.07);
-  --shadow-soft: 0 4px 24px rgba(8, 7, 23, 0.06);
-  --shadow-lift: 0 16px 40px rgba(8, 7, 23, 0.1);
-  --shadow-hero: 0 24px 48px rgba(8, 7, 23, 0.12);
+  /* Geometry — radii (00-foundations.md §4) */
+  --radius-sm: 16px;        /* small inline cards */
+  --radius-card: 20px;      /* practitioner, value, step cards */
+  --radius-round: 24px;     /* media / story / product cards */
+  --radius-soft: 28px;      /* marketing feature cards */
+  --radius-input: 12px;     /* form fields */
+  --radius-pill: 9999px;    /* buttons, chips, tags */
 
-  /* Motion */
+  /* Elevation — shadows (00-foundations.md §1) */
+  --shadow-soft: 0 4px 24px rgba(8, 7, 23, 0.06);           /* Card */
+  --shadow-card: 0 6px 24px rgba(8, 7, 23, 0.07);           /* Card alt */
+  --shadow-lift: 0 16px 40px rgba(8, 7, 23, 0.1);           /* Card hover */
+  --shadow-feature: 0 8px 32px rgba(8, 7, 23, 0.08);        /* Featured story card */
+  --shadow-feature-hover: 0 20px 48px rgba(8, 7, 23, 0.12); /* Featured hover */
+  --shadow-hero: 0 24px 48px rgba(8, 7, 23, 0.12);          /* Hero photography */
+  --shadow-product: 0 18px 44px rgba(8, 7, 23, 0.1);        /* Product image */
+  --shadow-product-pdp: 0 20px 48px rgba(8, 7, 23, 0.12);   /* Product image on PDP */
+  --shadow-modal: 0 24px 60px rgba(8, 7, 23, 0.24);         /* Country picker modal */
+  --shadow-video: 0 24px 60px rgba(8, 7, 23, 0.16);         /* About Us video frame */
+
+  /* Motion (00-foundations.md §5) */
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-micro: 0.15s;   /* micro-interaction */
+  --dur: 0.25s;         /* transition */
+  --dur-3: 0.3s;        /* transition (accordion, indicator) */
+  --dur-menu: 0.28s;    /* menu expand */
+  --dur-reveal: 0.7s;   /* reveal */
 
-  /* Rhythm */
+  /* Focus (00-foundations.md §6 — unified sitewide) */
+  --focus: #B85B0A;
+
+  /* Typography (00-foundations.md §2) */
+  --font: 'Athletics', 'Outfit', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --fs-h1: clamp(38px, 4.6vw, 58px);         /* Page H1 (hero) */
+  --fs-h1-narrow: clamp(34px, 4.4vw, 52px);  /* Page H1 (narrow / legal / auth) */
+  --fs-h2: clamp(30px, 3.4vw, 42px);         /* Section H2 */
+  --fs-h2-alt: clamp(32px, 3.6vw, 46px);     /* Section H2 (heavier) */
+  --fs-h2-article: clamp(24px, 2.8vw, 32px); /* Article H2 */
+  --fs-lead: 20px;                           /* Lead paragraph */
+  --fs-body: 16px;                           /* Body */
+  --fs-article: 19px;                        /* Article body */
+
+  /* Layout — content shells (00-foundations.md §3) */
+  --shell-wide: 1280px;     /* header, hero, wide sections */
+  --shell-product: 1180px;  /* product pages, Partner, For Businesses form */
+  --shell-feature: 1152px;  /* For Businesses feature/goals */
+  --shell-footer: 1120px;   /* footer, cart, checkout */
+  --shell: 1080px;          /* practitioners, stories grid, about mission */
+  --shell-prose: 820px;     /* FAQ, legal, article wide media, about prose */
+  --shell-narrow: 720px;    /* article body */
+
+  /* Rhythm (00-foundations.md §3) */
   --gutter: clamp(20px, 4.5vw, 32px);
-  --section-y: clamp(36px, 4.5vw, 56px);
-  --font: 'Athletics', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --gutter-header: clamp(16px, 4vw, 32px);
+  --section-y: clamp(36px, 4.5vw, 56px);       /* standard */
+  --section-y-lg: clamp(40px, 5vw, 72px);      /* denser */
+  --section-y-xl: clamp(44px, 5vw, 76px);      /* heaviest */
 }
 
 /* --------------------------------------------------------------------------
@@ -116,9 +168,12 @@ img { max-width: 100%; }
 button { font-family: var(--font); }
 
 :focus-visible {
-  outline: 3px solid var(--orange);
+  outline: 2px solid var(--focus);
   outline-offset: 2px;
 }
+
+/* Sticky header must not cover anchored targets (00-foundations.md §6) */
+:target { scroll-margin-top: 88px; }
 
 .visually-hidden {
   position: absolute;
@@ -134,8 +189,6 @@ button { font-family: var(--font); }
 
 .accent { font-style: normal; color: var(--orange); }
 .accent--italic { font-style: italic; color: var(--orange); }
-.accent--ink { font-style: normal; color: #080717; }
-.accent--brown-deep { font-style: normal; color: var(--brown-deep); }
 
 /* --------------------------------------------------------------------------
    4. Layout
@@ -214,10 +267,78 @@ button { font-family: var(--font); }
 }
 .btn--outline:hover { opacity: 1; border-color: var(--ink); }
 
+/* For a button whose label is long enough to wrap. A .btn is a flex row, so the
+   arrow is a sibling of the whole label rather than part of it: on two lines it
+   parks against the middle of the right edge, level with the gap between them,
+   and the label is pushed off centre by the space it leaves. Laid out as inline
+   text the arrow follows the last word wherever that falls. */
+.btn--wrap {
+  display: inline-block;
+  text-align: center;
+}
+
+.btn--wrap svg {
+  vertical-align: -2px;
+  margin-left: 6px;
+}
+
+/* "Join our Community of Practitioners" wants 355px of button and has 280 to
+   353 on a phone. Trimming the sides holds it on one line from 375 up; below
+   that it wraps, with its arrow attached. */
+@media (max-width: 411px) {
+  .btn--wrap {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+}
+
+/* Ghost / text link — no fill, orange text, hover to orange-dark (§4) */
+.btn--ghost { background: transparent; color: var(--orange); padding-left: 0; padding-right: 0; }
+.btn--ghost:hover { opacity: 1; color: var(--orange-dark); }
+
+/* Success — transient added-to-cart / order-confirmed state (§4) */
+.btn--success { background-color: var(--forest); color: #ffffff; }
+.btn--success:hover { color: #ffffff; }
+
+/* Sizes */
 .btn--sm { padding: 12px 24px; }
 .btn--md { padding: 14px 28px; }
+/* Full-width form submit (§4) */
+.btn--block { width: 100%; padding: 15px 32px; font-size: 18px; }
 
 .btn svg { flex-shrink: 0; }
+
+/* --------------------------------------------------------------------------
+   5b. Cards — reusable base primitive (00-foundations.md §4)
+   Page-specific card classes (serve-card, prac card, story card, …) layer
+   their own padding/content on top; this is the shared shell.
+   -------------------------------------------------------------------------- */
+
+.card {
+  background: var(--white);
+  overflow: hidden;
+  border-radius: var(--radius-round);   /* media / story / product — 24px */
+  box-shadow: var(--shadow-card);
+}
+
+.card--feature { border-radius: var(--radius-soft); }  /* 28px */
+.card--small { border-radius: var(--radius-sm); }      /* 16px */
+.card--tight { border-radius: var(--radius-card); }    /* 20px */
+.card--pad { padding: 24px; }
+
+/* Interactive cards lift on hover (§4) */
+.card--link {
+  transition: transform 0.25s var(--ease), box-shadow 0.25s;
+}
+.card--link:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lift);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card--link { transition: none; }
+  .card--link:hover { transform: none; }
+}
 
 /* --------------------------------------------------------------------------
    6. Promo banner + header
@@ -243,10 +364,15 @@ button { font-family: var(--font); }
   background-color: var(--orange);
 }
 
+/* The accessibility statement commits to touch targets of at least 44 by 44 on
+   navigation and controls, and this link was 132 by 14. Vertical padding on an
+   inline element does not enter the line box, so it grows the tappable area to
+   44px without moving a pixel of the bar. */
 .promo a {
   color: #fff;
   text-decoration: underline;
   text-underline-offset: 2px;
+  padding: 15px 0;
 }
 
 .promo a:hover { text-decoration: none; }
@@ -270,20 +396,29 @@ button { font-family: var(--font); }
 
 .promo__close:hover { background: rgba(255, 255, 255, 0.18); }
 
-.site-header {
-  background-color: #ffffff;
-  transition: background-color 0.3s, box-shadow 0.3s;
+/* Same 44 by 44 commitment. The button is a 30px circle on purpose, sized to
+   the bar rather than to a thumb, so the target grows around it instead: an
+   empty pseudo-element centred on the button, which takes the tap without
+   painting anything or changing the hover pill. */
+.promo__close::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 44px;
+  height: 44px;
+  transform: translate(-50%, -50%);
 }
 
-.site-header.is-scrolled {
-  background-color: rgba(255, 255, 255, 0.97);
-  box-shadow: 0 1px 0 rgba(8, 7, 23, 0.07);
+.site-header {
+  background-color: #ffffff;
+  border-bottom: 1px solid var(--hairline-white);
 }
 
 .site-header__bar {
   max-width: 1280px;
   margin: 0 auto;
-  padding: 8px var(--gutter);
+  padding: 8px var(--gutter-header);
   min-height: 56px;
   display: flex;
   align-items: center;
@@ -362,7 +497,30 @@ button { font-family: var(--font); }
   border-top: 1px solid rgba(8, 7, 23, 0.06);
 }
 
-.nav-mobile.is-open { max-height: 480px; }
+.nav-mobile.is-open { max-height: 500px; }
+
+/* The menu panel is only as tall as its items, so without this the page behind
+   it stays fully lit and the menu reads as floating rather than taking over.
+   Sits under .chrome (z-index 50) so the promo bar, the header and the panel
+   itself stay above it. Always present at zero opacity so it can fade in step
+   with the panel, and it takes the tap that closes the menu: site.js treats a
+   click outside .chrome as a request to close. */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  background: rgba(8, 7, 23, 0.45);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.28s var(--ease), visibility 0s linear 0.28s;
+}
+
+.tt-menu-open body::after {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.28s var(--ease), visibility 0s;
+}
 
 .nav-mobile nav {
   display: flex;
@@ -401,94 +559,175 @@ button { font-family: var(--font); }
   background-color: var(--orange);
 }
 
-@media (max-width: 960px) {
+/* The desktop nav used to appear at 961px, which is about 100px before it
+   fits. Between there and roughly 1060 the six nav links wrapped onto a second
+   line and "Log in" broke across three, taking the header from 63px to 84px.
+   Measured here, one line holds from 1061px up; 1100 leaves headroom for engines
+   whose font metrics run a little wider. Below that the burger menu covers it,
+   which it already did for every width under 961. */
+@media (max-width: 1099px) {
   .nav-desktop,
   .nav-auth { display: none; }
   .burger { display: inline-flex; }
 }
 
-@media (min-width: 961px) {
+@media (min-width: 1100px) {
   .nav-mobile { display: none; }
 }
 
 /* --------------------------------------------------------------------------
-   7. Footer
+   7. Footer (01-shared-layout.md §SiteFooter)
    -------------------------------------------------------------------------- */
 
 .site-footer {
-  padding: clamp(44px, 5vw, 64px) 0 32px;
-  background-color: var(--orange);
+  background-color: var(--cream);
+  border-top: 1px solid rgba(59, 32, 7, 0.1);
+  color: var(--ink);
 }
 
 .site-footer__inner {
-  max-width: 1080px;
+  max-width: var(--shell-footer);
   margin: 0 auto;
   padding: 0 var(--gutter);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 28px;
-  text-align: center;
 }
 
-.site-footer .brand__mark,
-.site-footer .brand__word { filter: invert(1); }
+/* Column block */
+.site-footer__cols {
+  padding: 48px 0 40px;
+  border-bottom: 1px solid var(--divider-cream);
+  display: grid;
+  grid-template-columns: 1.6fr 1fr 1fr 1fr;
+  gap: 36px 40px;
+}
 
+/* Brand column */
+.site-footer__brand {
+  max-width: 340px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.site-footer .brand { min-height: 44px; }
 .site-footer .brand__mark { height: 38px; }
 .site-footer .brand__word { height: 17px; }
 
-.site-footer nav {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 14px 28px;
+.site-footer__brand p {
+  margin: 0;
+  max-width: 270px;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--brown-mid);
+  text-wrap: pretty;
 }
 
-.site-footer nav a {
-  font-size: 18px;
-  color: var(--cream-100);
-}
-
-.site-footer nav a:hover { color: #ffffff; }
-
-.socials { display: flex; gap: 16px; }
+.socials { display: flex; gap: 12px; }
 
 .socials a {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 42px;
-  height: 42px;
+  width: 44px;
+  height: 44px;
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.14);
-  color: var(--cream-100);
+  background: rgba(59, 32, 7, 0.08);
+  color: var(--ink);
   transition: background 0.15s;
 }
 
-.socials a:hover { background: rgba(255, 255, 255, 0.28); }
+.socials a:hover { background: rgba(59, 32, 7, 0.16); }
 
 /* the icon must not swallow the click */
 .socials svg { pointer-events: none; }
 
-.site-footer__legal {
-  width: 100%;
-  padding-top: 24px;
-  border-top: 1px solid rgba(255, 255, 255, 0.18);
+/* Link columns */
+.site-footer__col h3 {
+  margin: 0 0 8px;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  white-space: nowrap;
+  color: var(--ink);
+}
+
+.site-footer__col a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 16px;
+  color: var(--brown-mid);
+}
+
+.site-footer__col a:hover {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Bottom bar */
+.site-footer__bottom {
+  padding: 32px 0;
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
   align-items: center;
-  gap: 10px 20px;
+  justify-content: space-between;
+  gap: 12px 24px;
 }
 
-.site-footer__legal p,
-.site-footer__legal a {
-  font-size: 15px;
+.site-footer__bottom p {
   margin: 0;
-  color: var(--orange-200);
+  font-size: 14px;
+  color: var(--brown-mid);
 }
 
-.site-footer__legal a:hover { color: #ffffff; }
+.site-footer__legal {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 20px;
+}
+
+.site-footer__legal a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 14px;
+  color: var(--brown-mid);
+}
+
+.site-footer__legal a:hover {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media (max-width: 860px) {
+  .site-footer__cols { grid-template-columns: 1fr 1fr; }
+  .site-footer__brand { grid-column: 1 / -1; }
+}
+
+/* Two columns for three link groups leaves "Support" alone under "Explore"
+   with an empty cell beside it, on every page of the site. Three columns fit
+   comfortably from 640px up, so only phones need the two-column fallback
+   above. */
+@media (min-width: 640px) and (max-width: 860px) {
+  .site-footer__cols { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+@media (max-width: 520px) {
+  .site-footer__bottom {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+/* Four legal links, and between 376 and 559 exactly three of them fit on a
+   line, which leaves "Cookie settings" alone underneath on every page of the
+   site. Two even rows instead, until all four fit. */
+@media (max-width: 559px) {
+  .site-footer__legal > * { flex: 0 0 calc(50% - 10px); }
+}
 
 /* --------------------------------------------------------------------------
    8. Homepage — hero
@@ -615,6 +854,33 @@ button { font-family: var(--font); }
   .hero-cta > a { width: 100%; }
 }
 
+/* The copy column asks for 440px and the photo is a fixed 560px block, so the
+   row needs 1048px of content and only gets 960 at 1024. A wrapped flex row
+   decides its breaks on those asking sizes, before any shrinking, so the hero
+   collapsed to one column: the copy sat in a half-empty row and the photo
+   landed below the buttons, outside a 768px-tall screen. /practitioners/ and
+   /for-businesses/ hold two columns at the same widths because their two
+   columns ask for less than the row has.
+
+   Ask for less here too, and let both columns grow into whatever is left, with
+   the photo capped at the 560px it was drawn for. At 1280 and above that cap is
+   reached and the hero is pixel for pixel what it was.
+
+   960 rather than lower because the two hero buttons need 403px of row: below
+   that the copy column is too narrow to hold them side by side, and one column
+   reads better than a two-column hero with a stacked call to action. */
+@media (min-width: 960px) {
+  .hero__copy { flex: 1 1 400px; }
+
+  .hero__media {
+    flex: 1 1 380px;
+    min-width: 0;
+    max-width: 560px;
+  }
+
+  .hero__frame { width: 100%; }
+}
+
 /* --------------------------------------------------------------------------
    9. Homepage — "As featured in" ticker
    -------------------------------------------------------------------------- */
@@ -673,6 +939,24 @@ button { font-family: var(--font); }
 .logo-reuters          { height: 34px; }
 .logo-guardian         { height: 39px; }
 
+/* On a phone the desktop sizing puts one logo on screen at a time: a 1455px
+   loop scrolling through a 375px window, so the strip reads as one masthead
+   with the next one sliced by the edge. Tightening the gaps and taking the
+   logos to roughly 70% shortens the loop to 779px, which is just under three
+   logos per screen at 375px, and the same 30s cycle then drifts rather than
+   marches. Heights stay in the same proportion to each other so the wordmarks
+   keep their matched optical size. */
+@media (max-width: 640px) {
+  .ticker-track > div { padding: 0 14px; }
+
+  .logo-huffpost         { height: 18px; }
+  .logo-evening-standard { height: 20px; }
+  .logo-asian-voice      { height: 31px; }
+  .logo-sifted           { height: 27px; }
+  .logo-reuters          { height: 24px; }
+  .logo-guardian         { height: 27px; }
+}
+
 /* --------------------------------------------------------------------------
    10. Homepage — Who we serve
    -------------------------------------------------------------------------- */
@@ -716,9 +1000,21 @@ button { font-family: var(--font); }
   box-shadow: var(--shadow-lift);
 }
 
+/* A ratio, not a height. The card's width is fluid, so a fixed 200px gave this
+   box a shape that swung from 1.68:1 on a phone to 2.98:1 on a desktop, and
+   object-fit: cover threw away whatever did not fit: 44% of the photo's height
+   at 1280, off the top and bottom. Faces live at the top, so the two standing
+   men in the For Businesses photo were cut at the neck and chin.
+
+   Unsplash delivers these at 5:3 with crop=faces centring the faces in the
+   middle, which is the band that survived, which is why the two seated people
+   came through and the two standing ones did not. Matching the box to 5:3 means
+   cover has nothing left to crop at any width. Below 1024 the box barely moves,
+   because 200px was already about right there; on a desktop the image gets
+   taller, which is the point. */
 .serve-card__media {
   position: relative;
-  height: 200px;
+  aspect-ratio: 5 / 3;
   overflow: hidden;
   background-color: var(--orange-200);
 }
@@ -801,99 +1097,11 @@ button { font-family: var(--font); }
 .serve-card__body .btn { align-self: flex-start; }
 
 /* --------------------------------------------------------------------------
-   11. Homepage — What we offer (hidden by default; see README)
+   11. Utilities
    -------------------------------------------------------------------------- */
 
 [hidden] { display: none !important; }
 
-.offer__head {
-  max-width: 576px;
-  margin-bottom: 40px;
-}
-
-.offer__head h2 {
-  font-size: clamp(32px, 3.6vw, 46px);
-  line-height: 1.05;
-  margin: 0 0 20px;
-}
-
-.offer__head p {
-  font-size: 19px;
-  line-height: 1.625;
-  margin: 0;
-}
-
-.offer__tabs {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px;
-  margin-bottom: 32px;
-  padding: 4px;
-  border-radius: 16px;
-  background-color: var(--cream-100);
-}
-
-.offer__tab {
-  flex: 1 1 200px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  padding: 12px 16px;
-  border-radius: 12px;
-  font-size: 16px;
-  font-weight: 500;
-  border: none;
-  cursor: pointer;
-  background-color: transparent;
-  color: var(--muted);
-  transition: all 0.2s;
-}
-
-.offer__tab[aria-selected='true'] {
-  background-color: #ffffff;
-  color: var(--orange);
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.07);
-}
-
-.offer__panel {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-  border-radius: var(--radius-round);
-  overflow: hidden;
-  background-color: var(--cream);
-}
-
-.offer__panel-media {
-  overflow: hidden;
-  min-height: 340px;
-  display: flex;
-}
-
-.offer__panel-media img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.offer__panel-body {
-  padding: clamp(24px, 4vw, 40px);
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-}
-
-.offer__panel-body h3 {
-  font-size: 24px;
-  line-height: 1.375;
-  margin: 0 0 28px;
-}
-
-.offer__panel-body p {
-  font-size: 16px;
-  line-height: 1.625;
-  margin: 0 0 36px;
-}
 
 /* --------------------------------------------------------------------------
    12. Homepage — Simple steps to start healing
@@ -1076,6 +1284,20 @@ button { font-family: var(--font); }
   }
 }
 
+/* Above the stacked layout the three cards are a numbered sequence with a
+   dashed connector drawn across all of them. A 260px flex basis needs about
+   960px of viewport before three fit, so from 721 to 959 the third card wrapped
+   onto its own row while the connector still stopped at step 2, breaking the
+   sequence it exists to show. Equal columns that cannot wrap keep the three in
+   step. At 721, the narrowest they get, each card is 198px, still comfortably
+   wider than the 150px phone mockup inside it. */
+@media (min-width: 721px) {
+  .step-card {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+}
+
 /* --------------------------------------------------------------------------
    13. Homepage — App download
    -------------------------------------------------------------------------- */
@@ -1177,6 +1399,12 @@ button { font-family: var(--font); }
   font-size: clamp(32px, 3.6vw, 46px);
   line-height: 1.05;
   margin: 0 0 12px;
+  /* At 1280 this heading is 46px inside a 640px measure, so it has to take two
+     lines. Left to itself it breaks 515 / 152 and the second line reads as a
+     leftover; balanced it breaks 271 / 396. The nowrap on "for you." in the
+     markup is what actually guarantees no single word is stranded, so a browser
+     without text-wrap still gets the fix. */
+  text-wrap: balance;
 }
 
 .prac-head p {
@@ -1208,12 +1436,19 @@ button { font-family: var(--font); }
   font-size: 18px;
 }
 
+/* Three cards, so the same rule as .values-grid and .reason-grid: auto-fit
+   resolves to two tracks through the tablet range and leaves the third alone
+   with an empty cell beside it. Three across or one across, never two. */
 .prac-grid {
   max-width: 1040px;
   margin: 0 auto 40px;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+  grid-template-columns: minmax(0, 1fr);
   gap: 28px;
+}
+
+@media (min-width: 768px) {
+  .prac-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 
 .prac-card {
@@ -1280,11 +1515,19 @@ button { font-family: var(--font); }
 
 .quote-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 24px;
 }
 
+/* Three quotes, so the two-column step only ever left the third alone with an
+   empty cell beside it, everywhere from 561 to 860. Three across or one
+   across. */
+@media (max-width: 767px) {
+  .quote-grid { grid-template-columns: minmax(0, 1fr); }
+}
+
 .quote-card {
+  margin: 0;
   border-radius: var(--radius-round);
   padding: 24px;
   display: flex;
@@ -1556,6 +1799,219 @@ button { font-family: var(--font); }
 .tribe__form button:hover { opacity: 0.9; }
 
 /* --------------------------------------------------------------------------
+   17b. Klaviyo newsletter form (UaT5jm), homepage #join-the-tribe and
+   /practitioners
+   The form's markup and copy are rendered by Klaviyo, which writes its own
+   fonts (Satoshi, Arial, Helvetica), colours and borders as inline styles.
+   These rules restyle it in the site's own type and tokens, so the heading,
+   fields and button read like the rest of the site: Athletics, ink text, an
+   orange "10% OFF", cream-bordered fields and the standard pill button.
+   !important is needed throughout because it is the only way a stylesheet
+   beats an inline style. The selectors stick to tag names and Klaviyo's
+   stable data-testid hooks, never its generated class names, which change.
+   Editing the form in Klaviyo (copy, fields, steps) still works as before.
+   -------------------------------------------------------------------------- */
+
+.klaviyo-form-UaT5jm form {
+  max-width: 560px !important;
+  margin: 0 auto !important;
+  padding: clamp(28px, 4vw, 44px) clamp(20px, 4vw, 40px) !important;
+  background: var(--cream) !important;
+  border: 0 !important;
+  border-radius: var(--radius-soft) !important;
+  box-shadow: none !important;
+  min-height: 0 !important;
+}
+
+/* On a cream section (/practitioners) the card goes white instead. */
+.section--cream .klaviyo-form-UaT5jm form { background: #ffffff !important; }
+
+/* Every piece of Klaviyo text, including the thank-you step, in Athletics. */
+.klaviyo-form-UaT5jm form,
+.klaviyo-form-UaT5jm form * {
+  font-family: var(--font) !important;
+  letter-spacing: normal !important;
+}
+
+.klaviyo-form-UaT5jm [data-testid="form-component"] {
+  padding: 6px 0 !important;
+}
+
+/* Heading: "Get 10% OFF your First Session and Join our Community!" */
+.klaviyo-form-UaT5jm form h1,
+.klaviyo-form-UaT5jm form h2,
+.klaviyo-form-UaT5jm form h3,
+.klaviyo-form-UaT5jm form p,
+.klaviyo-form-UaT5jm form div,
+.klaviyo-form-UaT5jm form span {
+  color: var(--ink) !important;
+  background-color: transparent !important;
+}
+
+.klaviyo-form-UaT5jm form h2 {
+  margin: 0 0 8px !important;
+  text-align: center !important;
+}
+
+.klaviyo-form-UaT5jm form h2,
+.klaviyo-form-UaT5jm form h2 span {
+  font-size: clamp(24px, 2.8vw, 32px) !important;
+  line-height: 1.2 !important;
+  font-weight: 700 !important;
+  text-wrap: balance;
+}
+
+.klaviyo-form-UaT5jm form h2 strong,
+.klaviyo-form-UaT5jm form h2 b {
+  color: var(--orange) !important;
+  font-weight: 700 !important;
+}
+
+/* Thank-you step ("THANKS FOR SIGNING UP!") */
+.klaviyo-form-UaT5jm form div[style*="text-align: center"] > span {
+  font-size: clamp(20px, 2.2vw, 24px) !important;
+  font-weight: 700 !important;
+  line-height: 1.3 !important;
+}
+
+/* Fields: same look as the site's lead forms (.field input) */
+.klaviyo-form-UaT5jm form input {
+  box-sizing: border-box !important;
+  width: 100% !important;
+  height: 50px !important;
+  min-height: 0 !important;
+  letter-spacing: normal !important;
+  padding: 13px 18px !important;
+  border: 1.5px solid var(--border-cream) !important;
+  border-radius: var(--radius-input) !important;
+  background: #ffffff !important;
+  color: var(--ink) !important;
+  font-size: 16px !important;
+  font-weight: 400 !important;
+  box-shadow: none !important;
+  outline: none !important;
+  transition: border-color 0.15s !important;
+}
+
+.klaviyo-form-UaT5jm form input::placeholder {
+  color: var(--brown-soft) !important;
+  letter-spacing: normal !important;
+  opacity: 1 !important;
+}
+
+.klaviyo-form-UaT5jm form input:focus { border-color: var(--orange) !important; }
+
+.klaviyo-form-UaT5jm form input:focus-visible {
+  outline: 2px solid var(--focus) !important;
+  outline-offset: 2px !important;
+}
+
+/* Button: the site's primary pill (.btn--primary). The height is fixed
+   rather than left to padding: Klaviyo's button markup adds its own height,
+   which made it render about 85px tall on the live site against 54px fields.
+   A set height with the label centred keeps it the same size as the fields
+   whatever Klaviyo puts inside it. */
+.klaviyo-form-UaT5jm form button {
+  box-sizing: border-box !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 100% !important;
+  height: 52px !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  margin-top: 6px !important;
+  padding: 0 32px !important;
+  border: 0 !important;
+  border-radius: var(--radius-pill) !important;
+  background: var(--orange) !important;
+  color: #ffffff !important;
+  font-size: 16px !important;
+  font-weight: 500 !important;
+  line-height: 1.2 !important;
+  text-transform: none !important;
+  box-shadow: none !important;
+  cursor: pointer !important;
+  transition: opacity 0.15s !important;
+}
+
+.klaviyo-form-UaT5jm form button * {
+  color: inherit !important;
+  font: inherit !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  line-height: 1.2 !important;
+}
+
+.klaviyo-form-UaT5jm form button:hover { opacity: 0.9 !important; }
+
+.klaviyo-form-UaT5jm form button:focus-visible {
+  outline: 2px solid var(--focus) !important;
+  outline-offset: 2px !important;
+}
+
+/* Keep the close/dismiss X (if Klaviyo shows one) out of the restyle. */
+.klaviyo-form-UaT5jm form button[aria-label*="lose"] {
+  width: auto !important;
+  height: auto !important;
+  min-height: 0 !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  background: transparent !important;
+  color: var(--ink) !important;
+}
+
+/* Klaviyo's inline error text */
+.klaviyo-form-UaT5jm form [id*="error"],
+.klaviyo-form-UaT5jm form [id*="error"] * {
+  color: #B3261E !important;
+  font-size: 14px !important;
+}
+
+/* Inside the homepage "Join the tribe" photo card (section 17): the page
+   carries the heading and offer line, so the form drops its own heading and
+   card and takes the original design's fields and button. Text sits on a dark
+   photo, so anything Klaviyo writes outside the fields is cream. */
+.tribe .klaviyo-form-UaT5jm form {
+  max-width: 384px !important;
+  padding: 0 !important;
+  background: transparent !important;
+  border-radius: 0 !important;
+}
+
+.tribe .klaviyo-form-UaT5jm [data-testid="form-row"]:has(h2),
+.tribe .klaviyo-form-UaT5jm form h2 { display: none !important; }
+
+.tribe .klaviyo-form-UaT5jm [data-testid="form-component"] { padding: 6px 0 !important; }
+
+.tribe .klaviyo-form-UaT5jm form p,
+.tribe .klaviyo-form-UaT5jm form div,
+.tribe .klaviyo-form-UaT5jm form span { color: var(--cream-50) !important; }
+
+.tribe .klaviyo-form-UaT5jm form input {
+  height: 54px !important;
+  padding: 16px 20px !important;
+  border: 1px solid var(--border-cream) !important;
+  border-radius: 16px !important;
+  background: #FBE2CE !important;
+  color: var(--ink) !important;
+}
+
+.tribe .klaviyo-form-UaT5jm form input::placeholder { color: var(--brown-mid) !important; }
+
+.tribe .klaviyo-form-UaT5jm form button:not([aria-label*="lose"]) {
+  height: 54px !important;
+  border-radius: 16px !important;
+  background: var(--orange) !important;
+  color: #ffffff !important;
+}
+
+.tribe .klaviyo-form-UaT5jm form button:not([aria-label*="lose"]) * { color: #ffffff !important; }
+
+.tribe .klaviyo-form-UaT5jm form [id*="error"],
+.tribe .klaviyo-form-UaT5jm form [id*="error"] * { color: var(--peach) !important; }
+
+/* --------------------------------------------------------------------------
    18. Page hero (shared by About / Stories / legal)
    -------------------------------------------------------------------------- */
 
@@ -1568,6 +2024,12 @@ button { font-family: var(--font); }
 }
 
 .page-hero--center .page-hero__inner { text-align: center; }
+
+/* Legal pages set their body to the article measure, so the title has to
+   come with it or it sits 50px to the left of the text it introduces. A
+   story article already does exactly this: its header and its body share one
+   720px shell. */
+.page-hero--narrow .page-hero__inner { max-width: 720px; }
 
 .page-hero h1 {
   font-size: clamp(34px, 4.4vw, 52px);
@@ -1671,10 +2133,18 @@ button { font-family: var(--font); }
 
 .prose-center p:last-child { margin-bottom: 0; }
 
+/* Explicit column counts rather than auto-fit, for the same reason .bz-grid-4
+   uses them: auto-fit resolves to two tracks through the whole tablet range and
+   there are three cards, so the third sat alone at half width with an empty
+   cell beside it. Three cards go three across or one across, never two. */
 .values-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  grid-template-columns: minmax(0, 1fr);
   gap: 20px;
+}
+
+@media (min-width: 768px) {
+  .values-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 
 .value-card {
@@ -1798,10 +2268,16 @@ button { font-family: var(--font); }
   }
 }
 
+/* Three cards, so the same rule as .values-grid: three across or one across,
+   never two with the last one orphaned. */
 .reason-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  grid-template-columns: minmax(0, 1fr);
   gap: 24px;
+}
+
+@media (min-width: 768px) {
+  .reason-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 
 .reason-card {
@@ -1895,10 +2371,21 @@ button { font-family: var(--font); }
   margin: 0;
 }
 
+/* Four cards at a 200px minimum need about 924px of viewport before all four
+   fit on one line. Between 641 and 1023 they laid out 3 + 1: the first three
+   squeezed to about 220px, "Complete your profile" broke onto two lines while
+   its siblings did not, and the fourth spanned the full width with its
+   illustration blown up to match. Two even rows of two instead. */
+@media (min-width: 641px) and (max-width: 1023px) {
+  .onboard-step { flex: 1 1 calc(50% - 10px); }
+}
+
 .center-cta {
   text-align: center;
   margin-top: clamp(32px, 4vw, 48px);
 }
+
+
 
 .head-lg {
   max-width: 620px;
@@ -2128,8 +2615,16 @@ button { font-family: var(--font); }
 
 .bz-stats__row {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-rows: 1fr;
   gap: 24px;
+}
+
+@media (max-width: 860px) {
+  .bz-stats__row {
+    grid-template-columns: minmax(0, 1fr);
+    grid-auto-rows: auto;
+  }
 }
 
 .bz-card {
@@ -2194,6 +2689,44 @@ button { font-family: var(--font); }
   font-size: 18px;
   line-height: 1.625;
   font-weight: 500;
+}
+
+/* Trust strip sits at the foot of the "What you'll get" section */
+.bz-trust {
+  margin: clamp(40px, 5vw, 64px) auto 0;
+  padding-top: clamp(20px, 2.5vw, 28px);
+  border-top: 1px solid var(--trust-rule);
+  display: flex;
+  flex-wrap: nowrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0 clamp(10px, 1.6vw, 24px);
+  text-align: center;
+}
+
+/* The three phrases cannot break and the row cannot wrap, so the type has to be
+   small enough for all three to fit inside the rule above them. At 16px they
+   needed 1183px against a 1088px divider and ran 47px past each end of it,
+   coming within 6px of the screen edge at 960. 13px fits with 6% or better to
+   spare at every width, and the 12px floor is the smallest this site asks anyone
+   to read, so below 1000px the strip stacks rather than shrink past it. */
+.bz-trust p {
+  margin: 0;
+  line-height: 1.6;
+  color: var(--brown-soft);
+  white-space: nowrap;
+  font-size: clamp(12px, 1.1vw, 13px);
+}
+
+/* Stack until the three nowrap items genuinely fit on one line, inside the rule
+   rather than past it. At 767 the fluid size was pinned to its floor and could
+   not shrink any further, so the line ran 774px wide in a 768px viewport and
+   pushed past both screen edges. 999 rather than 899 because fitting the
+   divider at 900 would have meant type below 12px. */
+@media (max-width: 999px) {
+  .bz-trust { flex-wrap: wrap; flex-direction: column; gap: 8px; }
+  .bz-trust p { white-space: normal; font-size: 15px; }
+  .bz-trust .trust-strip__dot { display: none; }
 }
 
 /* Explicit column counts rather than auto-fit: the 1152px container resolves
@@ -2273,6 +2806,22 @@ button { font-family: var(--font); }
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: 12px 32px;
+}
+
+/* The copy column is capped at 380px so it sits beside the checklist on a wide
+   screen. Below about 960 the two no longer fit side by side and the checklist
+   drops underneath, at which point the cap leaves the heading in the left half
+   of the section with the right half empty. Once they are stacked, let the copy
+   have the width it is standing in. */
+@media (max-width: 959px) {
+  .bz-goals-wrap > .bz-goals-copy { max-width: none; }
+}
+
+/* Six items in one column is a long thin list under a full-width heading. Two
+   columns from 560 up, and again once the section is side by side and wide
+   enough for it. */
+@media (min-width: 560px) and (max-width: 959px) {
+  .bz-goals { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 @media (min-width: 1100px) {
@@ -2413,7 +2962,7 @@ button { font-family: var(--font); }
 
 .field label {
   font-size: 15px;
-  font-weight: 500;
+  font-weight: 600;
   color: var(--ink);
 }
 
@@ -2427,8 +2976,8 @@ button { font-family: var(--font); }
 .field textarea {
   width: 100%;
   min-height: 44px;
-  padding: 12px 16px;
-  border-radius: 14px;
+  padding: 13px 16px;
+  border-radius: var(--radius-input);
   font-size: 16px;
   border: 1.5px solid var(--border-cream);
   background: #fff;
@@ -2438,7 +2987,21 @@ button { font-family: var(--font); }
   transition: border-color 0.15s;
 }
 
-.field select { appearance: none; }
+/* appearance: none takes the native arrow away, and nothing replaced it, so
+   every select on these forms read as one more text input. Put a chevron back,
+   drawn rather than borrowed so it matches the site's stroke weight, and keep
+   the right padding clear of it so a long option label never runs underneath.
+   background-position is measured from the right edge, so it holds in both
+   reading directions. */
+.field select {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 42px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8' fill='none' stroke='%23654431' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1 1.5 6 6.5 11 1.5'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 16px center;
+  background-size: 12px 8px;
+}
 .field textarea { resize: vertical; }
 
 .field input:focus,
@@ -2470,6 +3033,42 @@ button { font-family: var(--font); }
   background-color: var(--orange);
   color: #fff;
   font-size: 26px;
+}
+
+/* Submit error. A permanent role="alert" that JS writes into, so the message
+   is announced as well as shown; empty means nothing has gone wrong yet. */
+.form-error {
+  margin: 0;
+  padding: 12px 14px;
+  border-radius: var(--radius-input);
+  background: #FDEEEA;
+  border: 1.5px solid #E0A997;
+  color: #8A2F14;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.form-error:empty { display: none; }
+
+/* Turnstile draws a fixed 300px iframe. Reserve its height so the submit
+   button does not jump down the card when the widget finishes loading. */
+.cf-turnstile {
+  min-height: 65px;
+  max-width: 100%;
+  overflow: hidden;
+}
+
+/* That 300px is a floor, not a preference: given less room the widget clips its
+   own content rather than shrinking. At 375px the card's 24px side padding left
+   an interior of 287px and the widget lost its right edge, which it did not at
+   393 or 412. Trimming the padding to 16px on the narrowest phones buys the
+   interior back to 303px, which is enough, and the fields either side of it are
+   full-width anyway so nothing else changes shape. */
+@media (max-width: 400px) {
+  .contact-card {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
 }
 
 /* sticky "request a demo" bar */
@@ -2651,11 +3250,14 @@ button { font-family: var(--font); }
   gap: 12px;
 }
 
+/* 12px is the floor for anything a visitor has to read. Uppercase with 0.1em
+   tracking reads smaller than its nominal size, and at 11px, 10px on a card,
+   these category chips were the smallest type on the site. */
 .tag {
   padding: 5px 13px;
   border-radius: var(--radius-pill);
   background: var(--cream-100);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.1em;
@@ -2733,7 +3335,7 @@ button { font-family: var(--font); }
 }
 
 .story-card .story-meta { gap: 10px; }
-.story-card .tag { padding: 4px 11px; font-size: 10px; }
+.story-card .tag { padding: 4px 11px; }
 .story-card .story-date { font-size: 14px; }
 .story-card .read-more { font-size: 15px; gap: 6px; }
 
@@ -2866,6 +3468,65 @@ button { font-family: var(--font); }
   font-size: 20px;
   line-height: 1.6;
   margin: 0;
+}
+
+/* Ported story prose (Markdown -> HTML): subheadings, lists, links, images */
+.article-body h3 {
+  font-size: clamp(21px, 2.3vw, 26px);
+  line-height: 1.25;
+  margin: clamp(28px, 3.5vw, 40px) 0 14px;
+}
+.article-body h4 {
+  font-size: 20px;
+  line-height: 1.3;
+  margin: 28px 0 12px;
+}
+.article-body h5,
+.article-body h6 {
+  font-size: 18px;
+  line-height: 1.4;
+  margin: 24px 0 10px;
+}
+.article-body ul,
+.article-body ol {
+  margin: 0 0 24px;
+  padding-left: 1.35em;
+}
+.article-body li {
+  font-size: 19px;
+  line-height: 1.75;
+  margin: 0 0 10px;
+}
+.article-body ul { list-style: disc; }
+.article-body ol { list-style: decimal; }
+.article-body li::marker { color: var(--orange); }
+.article-body a {
+  color: var(--orange);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.article-body a:hover { color: var(--orange-dark); }
+
+/* A .btn placed in story prose loses to .article-body a, which is one class and
+   one element against a single class, so it came out orange text on an orange
+   fill with a link underline through it. Restate what the button asked for. */
+.article-body a.btn {
+  text-decoration: none;
+  line-height: 1.2;
+}
+
+.article-body a.btn--primary,
+.article-body a.btn--primary:hover { color: #ffffff; }
+
+.article-body a.btn--outline,
+.article-body a.btn--outline:hover { color: var(--ink); }
+.article-body strong { font-weight: 700; }
+.article-body img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 16px;
+  margin: 28px auto;
 }
 
 .article-cta {
@@ -3103,7 +3764,40 @@ button { font-family: var(--font); }
    -------------------------------------------------------------------------- */
 
 @media (prefers-reduced-motion: reduce) {
-  .ticker-track { animation: none; }
+  /* Stopping the animation on its own leaves the track parked at its start
+     offset, so the strip freezes showing one and a half logos for good and the
+     other four are simply unreachable. Reduce Motion is common enough that this
+     was most of what a real visitor saw. Lay the mastheads out as a static
+     block instead, so all six are readable without anything moving.
+
+     A grid rather than a wrapped flex row: these logos differ in width by more
+     than three to one, so letting the content decide the breaks strands one
+     masthead alone on a final row at most widths. Equal columns cannot. */
+  .ticker-track {
+    animation: none;
+    width: auto;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    justify-items: center;
+    gap: 22px 12px;
+    /* The scrolling strip runs edge to edge on purpose, but a block that has
+       stopped needs the page's own gutter, or the widest wordmark sits flush
+       against the screen on a narrow phone. */
+    padding-inline: var(--gutter);
+    /* And it needs a ceiling, or on a wide screen three equal columns put half
+       a metre of white space between mastheads and the row stops reading as a
+       group. Narrower than the page container on purpose. */
+    max-width: 880px;
+    margin-inline: auto;
+  }
+
+  /* Gaps come from the grid here, so the track's own scrolling spacing would
+     only push the logos off their column centres. */
+  .ticker-track > div { padding: 0; }
+
+  /* The second set is a duplicate that exists only to make the scroll loop
+     seamless. Standing still it would print every logo twice. */
+  .ticker-track > div[aria-hidden='true'] { display: none; }
 
   .step-card {
     opacity: 1;
@@ -3130,9 +3824,307 @@ button { font-family: var(--font); }
 
   .sticky-cta { transition: none; }
 
+  body::after,
+  .tt-menu-open body::after { transition: none; }
+
   .serve-card,
   .reason-card,
   .story-card,
   .story-featured,
   .bz-card { transition: none; }
+}
+
+/* Three across once there is room for it, so the static block reads as two
+   tidy rows rather than three. Deliberately not six across: at 1280 that would
+   leave each masthead a narrower column than the HuffPost wordmark needs. */
+@media (prefers-reduced-motion: reduce) and (min-width: 768px) {
+  .ticker-track { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+/* --------------------------------------------------------------------------
+   Cookie consent — banner + preferences dialog
+
+   Markup for both is created by site.js (§15) rather than living in all 46
+   page files, so there is one copy to change. The dialog reuses .modal and
+   .modal__panel above; only the consent-specific parts are defined here.
+
+   z-index sits just under .modal (200) so the banner never covers the
+   preferences dialog opened from it.
+   -------------------------------------------------------------------------- */
+
+.cookie-banner {
+  position: fixed;
+  left: 16px;
+  right: 16px;
+  bottom: 16px;
+  z-index: 190;
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 22px 24px;
+  background: #ffffff;
+  border: 1px solid var(--border-cream);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-lift);
+}
+
+.cookie-banner[hidden] { display: none; }
+
+.cookie-banner h2 {
+  margin: 0 0 8px;
+  font-size: 19px;
+  line-height: 1.25;
+}
+
+.cookie-banner p {
+  margin: 0 0 18px;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--brown-mid);
+}
+
+.cookie-banner p a { color: var(--orange-dark); }
+
+.cookie-banner__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
+/* Tighter than the sitewide .btn, which is sized for page CTAs. */
+.cookie-banner__actions .btn { padding: 12px 24px; font-size: 15px; }
+
+/* The accessibility statement commits to touch targets of at least 44 by 44 on
+   controls, and these three are 40, 42 and 23 tall on a phone. Grow the target
+   rather than the control: an empty pseudo-element centred on each, the same
+   way the promo bar's close button does it. It costs no layout height, which
+   is the point. The phone banner is deliberately short so the hero copy stays
+   readable above it, and real padding here would undo that.
+
+   Absolutely positioned, so it is not a flex item and adds nothing to the
+   button's own width or gap. */
+.cookie-banner__actions .btn,
+.cookie-banner__manage { position: relative; }
+
+.cookie-banner__actions .btn::after,
+.cookie-banner__manage::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 44px;
+  transform: translateY(-50%);
+}
+
+.cookie-banner__manage {
+  margin-left: auto;
+  padding: 12px 4px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-family: var(--font);
+  font-size: 15px;
+  color: var(--brown-mid);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.cookie-banner__manage:hover { color: var(--ink); }
+
+/* ---- Preferences dialog ---- */
+
+.cookie-prefs__panel {
+  max-width: 520px;
+  gap: 0;
+  /* This dialog is far taller than the location picker whose .modal styles it
+     borrows, so on a short screen it must scroll rather than push its own Save
+     button off-screen with no way to reach it. */
+  max-height: calc(100vh - 40px);
+  overflow-y: auto;
+}
+
+.cookie-prefs__intro {
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--brown-mid);
+  margin: 10px 0 20px;
+}
+
+.cookie-prefs__intro a { color: var(--orange-dark); }
+
+.cookie-prefs__group {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  padding: 18px 0;
+  border-top: 1px solid var(--divider-cream);
+}
+
+.cookie-prefs__group:last-of-type { border-bottom: 1px solid var(--divider-cream); }
+
+.cookie-prefs__text { flex: 1; min-width: 0; }
+
+.cookie-prefs__text h3 {
+  margin: 0 0 4px;
+  font-size: 16px;
+  line-height: 1.3;
+}
+
+.cookie-prefs__text p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--brown-mid);
+}
+
+/* ---- Switch. A real checkbox, restyled, so it stays keyboard operable
+       and announces its own checked state to assistive tech. ---- */
+
+.cookie-switch {
+  flex: none;
+  position: relative;
+  width: 48px;
+  height: 28px;
+  margin-top: 1px;
+  appearance: none;
+  -webkit-appearance: none;
+  background: var(--line);
+  border: none;
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  transition: background-color var(--dur-micro) var(--ease);
+}
+
+.cookie-switch::after {
+  content: '';
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 22px;
+  height: 22px;
+  background: #ffffff;
+  border-radius: 50%;
+  box-shadow: 0 1px 3px rgba(8, 7, 23, 0.25);
+  transition: transform var(--dur-micro) var(--ease);
+}
+
+.cookie-switch:checked { background: var(--orange); }
+.cookie-switch:checked::after { transform: translateX(20px); }
+
+.cookie-prefs__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 22px;
+}
+
+.cookie-prefs__actions .btn { padding: 13px 26px; font-size: 15px; }
+
+/* Footer entry point. Hidden until site.js reveals it, so a visitor whose JS
+   never runs is not shown a control that could not open anything. */
+.site-footer__cookie {
+  /* Matches .site-footer__legal a exactly: it sits in that row and must not
+     read as a different kind of thing. A button inherits none of the anchor
+     rules and defaults to the UA's own font, so every value is restated. */
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-family: var(--font);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: inherit;
+  color: var(--brown-mid);
+}
+
+.site-footer__cookie:hover {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* The short wording is the phone one, so it stays out of the way until the
+   phone breakpoint below asks for it. */
+.cookie-banner__brief { display: none; }
+
+/* The menu a visitor just opened outranks a banner they have not answered.
+   Standing it down is a display toggle, not a decision: it returns, unanswered,
+   the moment the menu closes. */
+.tt-menu-open .cookie-banner { display: none; }
+
+/* Phone layout. At 310px tall the card covered about half an iPhone screen,
+   including both hero buttons, which are the whole point of that screen. The
+   short wording, a heading that only screen readers need, and one row of
+   controls bring it to roughly a third of that. */
+@media (max-width: 640px) {
+  .cookie-banner {
+    left: 12px;
+    right: 12px;
+    bottom: 12px;
+    padding: 16px 18px;
+  }
+
+  /* Kept in the accessibility tree: it is the region's heading, and the
+     region is announced by its aria-label either way. It is the line a
+     sighted visitor least needs, because the text below says the same. */
+  .cookie-banner h2 {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  .cookie-banner__full { display: none; }
+
+  /* Qualified with the element, because .cookie-banner p outranks a lone class
+     and was quietly winning: the short wording rendered at the full 15px/1.6
+     with an 18px margin rather than the 14px/1.5 and 14px asked for here. That
+     is 13px of banner height this block thought it had already saved. */
+  .cookie-banner p.cookie-banner__brief {
+    display: block;
+    margin: 0 0 14px;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  /* The gap between the two rows has to clear the tap targets, not just the
+     boxes they are drawn on. Manage preferences is a 23px control with a 44px
+     target, so it reaches 10.5px above itself, and Accept and Decline reach 2px
+     below theirs. 8px was not enough and the two overlapped. */
+  .cookie-banner__actions { gap: 14px 8px; }
+
+  /* Accept and Decline share the row evenly, so neither is the easier tap. */
+  .cookie-banner__actions .btn {
+    flex: 1 1 0;
+    padding: 11px 12px;
+    font-size: 15px;
+  }
+
+  .cookie-banner__manage {
+    margin-left: 0;
+    width: 100%;
+    text-align: center;
+    padding: 6px 4px 0;
+    font-size: 14px;
+  }
+
+  /* The 404 page is the one page shorter than the screen whose content lands
+     where the banner sits, and the one page where that content is the only way
+     back. Lifting it while the banner is up clears the button; the page
+     returns to its normal spacing the moment the visitor answers. */
+  .tt-consent-open .notfound { padding-top: 24px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cookie-switch,
+  .cookie-switch::after { transition: none; }
 }

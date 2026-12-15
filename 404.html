@@ -5,12 +5,63 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Page not found | Tala Thrive</title>
 <meta name="description" content="That page doesn't exist. Head back to the Tala Thrive homepage.">
-<link rel="canonical" href="https://gshah810.github.io/TalaThrive-marketing-site/404.html">
+<link rel="canonical" href="https://talathrive.com/404.html">
 <meta property="og:title" content="Page not found | Tala Thrive">
 <meta property="og:description" content="That page doesn't exist. Head back to the Tala Thrive homepage.">
 <meta property="og:type" content="website">
+<script>
+/* 404 bridge + base path. Runs before any asset or link is resolved.
+
+   GitHub Pages serves this file for every path it has no file for. Two jobs:
+
+   1. Resolve assets and links from the site root, not from the missing URL.
+      Every path in this file is relative (so the site works at the project
+      URL and at a custom domain), but a miss two levels deep such as
+      /about/typo/ would otherwise try to load /about/typo/assets/css/site.css.
+      A <base> pointing at the site root fixes that for every relative URL.
+
+   2. Deep-link bridge to the platform. Once talathrive.com and www serve this
+      site, every already-sent email, ICS calendar entry and password-reset
+      link pointing at an old apex app path lands here. Forward it, preserving
+      path, query string and hash, to app.talathrive.com. Decision (2026-09):
+      forward EVERY unmatched path except those under this site's own sections,
+      so a typo inside a marketing section stays on this page while no app
+      route can be missed. GitHub Pages cannot redirect server-side, so this is
+      client-side JS: a brief flash, needs JS, no signal to crawlers. Accepted,
+      because the app paths are noindex. Do not try to work around it. */
+(function () {
+  var APP = 'https://app.talathrive.com';
+  // Top-level sections that belong to this site. A miss under one of these
+  // is a marketing 404, never an app path. Keep in step with the directories
+  // in the repo root.
+  var MARKETING = [
+    'about', 'practitioners', 'for-businesses', 'partner-with-us', 'stories',
+    'user-stories', 'story-generational-trauma', 'shop', 'privacy-policy',
+    'terms', 'terms-conditions', 'accessibility', 'assets', 'post',
+    // Compared after the first segment is lowercased and a trailing .html is
+    // stripped, so these two are listed without it. Spelled 'index.html' and
+    // '404.html' they could never match, and a request for /404.html bridged
+    // to the app instead of showing this page.
+    'design-source', 'design_handoff', 'scripts', 'index', '404',
+    'sitemap.xml', 'robots.txt', 'favicon.ico'
+  ];
+  var onProjectPages = /\.github\.io$/i.test(location.hostname);
+  var base = onProjectPages ? '/TalaThrive-marketing-site/' : '/';
+  var b = document.createElement('base');
+  b.href = location.protocol + '//' + location.host + base;
+  document.head.appendChild(b);
+
+  var path = location.pathname;
+  if (path.indexOf(base) === 0) path = path.slice(base.length - 1);
+  var first = (path.split('/')[1] || '').toLowerCase().replace(/\.html?$/, '');
+  if (!first || MARKETING.indexOf(first) !== -1) return;
+  document.documentElement.setAttribute('data-bridging', '');
+  location.replace(APP + path + location.search + location.hash);
+})();
+</script>
 <link rel="icon" href="assets/img/logo-mark.png">
-<link rel="stylesheet" href="assets/css/site.css">
+<link rel="stylesheet" href="assets/css/site.css?v=9">
+<script defer src="assets/js/analytics.js?v=5"></script>
 <script>try{if(localStorage.getItem('tt_banner_closed')==='1')document.documentElement.classList.add('tt-banner-hidden')}catch(e){}</script>
 </head>
 <body>
@@ -26,23 +77,23 @@
 
   <header class="site-header" data-header>
     <div class="site-header__bar">
-      <a class="brand" href="./">
-        <img class="brand__mark" src="assets/img/logo-mark.png" alt="" width="135" height="160">
-        <img class="brand__word" src="assets/img/logo-wordmark.png" alt="Tala Thrive" width="671" height="80">
+      <a class="brand" href="./" aria-label="Tala Thrive — home">
+        <img class="brand__mark" src="./assets/img/logo-mark.png" alt="" width="135" height="160">
+        <img class="brand__word" src="./assets/img/logo-wordmark.png" alt="Tala Thrive" width="671" height="80">
       </a>
 
       <nav class="nav-desktop" aria-label="Main">
-        <a href="about/">About Us</a>
-        <a href="practitioners/">Practitioners</a>
-        <a href="for-businesses/">For Businesses</a>
-        <a href="partner-with-us/">Partner With Us</a>
-        <a href="stories/">Stories</a>
-        <a href="shop/">Shop</a>
+        <a href="./about/">About Us</a>
+        <a href="./practitioners/">Practitioners</a>
+        <a href="./for-businesses/">For Businesses</a>
+        <a href="./partner-with-us/">Partner With Us</a>
+        <a href="./stories/">Stories</a>
+        <a href="https://shop.talathrive.com/" target="_blank" rel="noopener noreferrer" aria-label="Shop (opens in a new tab)">Shop</a>
       </nav>
 
       <div class="nav-auth">
-        <a class="nav-auth__login" href="https://talathrive.com/login">Log in</a>
-        <a class="nav-auth__signup" href="https://talathrive.com/login">Sign Up</a>
+        <a class="nav-auth__login" href="https://app.talathrive.com/login">Log in</a>
+        <a class="nav-auth__signup" href="https://app.talathrive.com/login">Sign Up</a>
       </div>
 
       <button class="burger" type="button" data-burger aria-label="Toggle menu" aria-expanded="false" aria-controls="mobile-menu">
@@ -53,15 +104,15 @@
 
     <div class="nav-mobile" id="mobile-menu" data-mobile-menu>
       <nav aria-label="Main, mobile">
-        <a href="about/">About Us</a>
-        <a href="practitioners/">Practitioners</a>
-        <a href="for-businesses/">For Businesses</a>
-        <a href="partner-with-us/">Partner With Us</a>
-        <a href="stories/">Stories</a>
-        <a href="shop/">Shop</a>
+        <a href="./about/">About Us</a>
+        <a href="./practitioners/">Practitioners</a>
+        <a href="./for-businesses/">For Businesses</a>
+        <a href="./partner-with-us/">Partner With Us</a>
+        <a href="./stories/">Stories</a>
+        <a href="https://shop.talathrive.com/" target="_blank" rel="noopener noreferrer" aria-label="Shop (opens in a new tab)">Shop</a>
         <div class="nav-mobile__auth">
-          <a class="is-login" href="https://talathrive.com/login">Log in</a>
-          <a class="is-signup" href="https://talathrive.com/login">Sign Up</a>
+          <a class="is-login" href="https://app.talathrive.com/login">Log in</a>
+          <a class="is-signup" href="https://app.talathrive.com/login">Sign Up</a>
         </div>
       </nav>
     </div>
@@ -74,45 +125,73 @@
   <div class="container container--sm">
     <h1>We couldn't find that page.</h1>
     <p>The link may be out of date, or the page may have moved. Let's get you back to somewhere useful.</p>
+    <noscript><p>Following a link to your Tala Thrive account? Continue at <a href="https://app.talathrive.com/login">app.talathrive.com</a>.</p></noscript>
     <a class="btn btn--primary" href="./">Back to the homepage <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5l7 7-7 7"/></svg></a>
   </div>
 </section>
 
 <footer class="site-footer">
   <div class="site-footer__inner">
-    <a class="brand" href="./">
-      <img class="brand__mark" src="assets/img/logo-mark.png" alt="" width="135" height="160">
-      <img class="brand__word" src="assets/img/logo-wordmark.png" alt="Tala Thrive" width="671" height="80">
-    </a>
+    <div class="site-footer__cols">
+      <div class="site-footer__brand">
+        <a class="brand" href="./" aria-label="Tala Thrive — home">
+          <img class="brand__mark" src="./assets/img/logo-mark.png" alt="" width="135" height="160">
+          <img class="brand__word" src="./assets/img/logo-wordmark.png" alt="Tala Thrive" width="671" height="80">
+        </a>
+        <p>Therapy, coaching and workshops with certified practitioners to support your team.</p>
+        <div class="socials">
+          <a href="https://www.instagram.com/talathrive/" target="_blank" rel="noopener noreferrer" aria-label="Tala Thrive on Instagram (opens in a new tab)">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+          </a>
+          <a href="https://www.linkedin.com/company/talathrive/" target="_blank" rel="noopener noreferrer" aria-label="Tala Thrive on LinkedIn (opens in a new tab)">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5A2.5 2.5 0 1 0 5 8.5a2.5 2.5 0 0 0-.02-5zM3 9h4v12H3zM9 9h3.8v1.65h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1V21h-4v-5.4c0-1.29-.02-2.95-1.8-2.95-1.8 0-2.08 1.4-2.08 2.85V21H9z"/></svg>
+          </a>
+          <a href="https://www.tiktok.com/@talathrive" target="_blank" rel="noopener noreferrer" aria-label="Tala Thrive on TikTok (opens in a new tab)">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.5 3c.3 2.1 1.5 3.6 3.5 3.9V10c-1.3.1-2.5-.2-3.6-.9v6.2c0 3.3-2.4 5.7-5.5 5.7A5.4 5.4 0 0 1 5 15.3c0-3.1 2.6-5.4 5.8-5.1v3.2c-.4-.1-.8-.2-1.2-.2-1.3 0-2.3 1-2.3 2.2 0 1.3 1 2.3 2.3 2.3 1.4 0 2.4-1.1 2.4-2.6V3z"/></svg>
+          </a>
+        </div>
+      </div>
 
-    <nav aria-label="Footer">
-      <a href="about/">About us</a>
-      <a href="practitioners/">Practitioners</a>
-      <a href="stories/">Stories</a>
-      <a href="shop/">Shop</a>
-    </nav>
+      <nav class="site-footer__col" aria-labelledby="ft-explore">
+        <h3 id="ft-explore">Explore</h3>
+        <a href="./about/">About us</a>
+        <a href="./practitioners/">Practitioners</a>
+        <a href="./stories/">Stories</a>
+        <a href="https://shop.talathrive.com/" target="_blank" rel="noopener noreferrer" aria-label="Shop (opens in a new tab)">Shop</a>
+        <a href="https://shop.talathrive.com/products/tala-thrive-digital-gift-card" target="_blank" rel="noopener noreferrer" aria-label="Gift cards (opens in a new tab)">Gift cards</a>
+      </nav>
 
-    <div class="socials">
-      <a href="https://www.instagram.com/talathrive/" target="_blank" rel="noopener" aria-label="Instagram">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
-      </a>
-      <a href="https://www.linkedin.com/company/talathrive/" target="_blank" rel="noopener" aria-label="LinkedIn">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5A2.5 2.5 0 1 0 5 8.5a2.5 2.5 0 0 0-.02-5zM3 9h4v12H3zM9 9h3.8v1.65h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1V21h-4v-5.4c0-1.29-.02-2.95-1.8-2.95-1.8 0-2.08 1.4-2.08 2.85V21H9z"/></svg>
-      </a>
-      <a href="https://www.tiktok.com/@talathrive" target="_blank" rel="noopener" aria-label="TikTok">
-        <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.5 3c.3 2.1 1.5 3.6 3.5 3.9V10c-1.3.1-2.5-.2-3.6-.9v6.2c0 3.3-2.4 5.7-5.5 5.7A5.4 5.4 0 0 1 5 15.3c0-3.1 2.6-5.4 5.8-5.1v3.2c-.4-.1-.8-.2-1.2-.2-1.3 0-2.3 1-2.3 2.2 0 1.3 1 2.3 2.3 2.3 1.4 0 2.4-1.1 2.4-2.6V3z"/></svg>
-      </a>
+      <nav class="site-footer__col" aria-labelledby="ft-org">
+        <h3 id="ft-org">For organisations</h3>
+        <a href="./for-businesses/">For businesses</a>
+        <a href="./partner-with-us/">Partner with us</a>
+        <a href="./for-businesses/#demo">Request a demo</a>
+      </nav>
+
+      <nav class="site-footer__col" aria-labelledby="ft-support">
+        <h3 id="ft-support">Support</h3>
+        <a href="./#faqs">FAQs</a>
+        <a href="mailto:hello@talathrive.com">Contact us</a>
+        <a href="https://app.talathrive.com/login">Log in</a>
+        <a href="https://app.talathrive.com/login">Create an account</a>
+      </nav>
     </div>
 
-    <div class="site-footer__legal">
-      <p>&copy; 2026 Tala Thrive. All rights reserved.</p>
-      <a href="privacy-policy/">Privacy Policy</a>
-      <a href="terms/">Terms &amp; conditions</a>
+    <div class="site-footer__bottom">
+      <p>&copy; <span data-year>2026</span> Tala Thrive. All rights reserved.</p>
+      <nav class="site-footer__legal" aria-label="Legal">
+        <a href="./privacy-policy/">Privacy policy</a>
+        <a href="./terms/">Terms and conditions</a>
+        <a href="./accessibility/">Accessibility</a>
+        <button class="site-footer__cookie" type="button" data-cookie-settings hidden>Cookie settings</button>
+      </nav>
     </div>
   </div>
 </footer>
 
 
-<script src="assets/js/site.js" defer></script>
+<script src="assets/js/site.js?v=14" defer></script>
+<!-- Klaviyo onsite loader (company XQvfkj) -->
+<script async src="https://static.klaviyo.com/onsite/js/XQvfkj/klaviyo.js?company_id=XQvfkj"></script>
 </body>
 </html>
