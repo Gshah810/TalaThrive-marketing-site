@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
-"""Materialize native /stories routes and a complete isolated static preview.
+"""Build a complete isolated static preview with native /stories routes materialized.
 
 No installation is needed. The JSON array is a controlled, read-only input.
-Only stories/index.html, registry-owned detail HTML and LINKS.md are written in source.
+Nothing is written in source: the listing, registry-owned detail HTML and LINKS.md
+are rendered into the preview directory only. Publishing into source is
+scripts/publish_articles.py, the builder the hosted article contract runs.
 """
 # cf-slot: article-registry
 # cf-slot: author-registry
@@ -306,17 +308,9 @@ def run():
             raise ValueError('Refusing to reuse an existing public route directory')
         details.append((target, detail_html(record, shell, template, canonical_base)))
     updated = source[:wrapper.open_end] + listing_content(cards) + source[wrapper.close_start:]
-    # Check every input, route collision and template before writing public source.
-    LISTING.write_text(updated, encoding='utf-8')
-    for target, rendered in details:
-        target.parent.mkdir(parents=True, exist_ok=True)
-        target.write_text(rendered, encoding='utf-8')
-    # Keep the site's existing outbound-link inventory in sync with new routes.
-    links = subprocess.run(
-        [sys.executable, str(ROOT / 'scripts/gen_links.py')],
-        cwd=ROOT, check=True, capture_output=True, text=True,
-    )
-    (ROOT / 'LINKS.md').write_text(links.stdout, encoding='utf-8')
+    # Every input, route collision and template is checked above. From here on
+    # only the preview is written: the source tree is copied as it is, then the
+    # materialized listing, details and link inventory replace their copies.
     if output.exists():
         shutil.rmtree(output)
     output.mkdir()
@@ -332,6 +326,17 @@ def run():
             shutil.copytree(child, output / child.name, ignore=ignore)
         else:
             shutil.copy2(child, output / child.name)
+    (output / LISTING.relative_to(ROOT)).write_text(updated, encoding='utf-8')
+    for target, rendered in details:
+        preview_target = output / target.relative_to(ROOT)
+        preview_target.parent.mkdir(parents=True, exist_ok=True)
+        preview_target.write_text(rendered, encoding='utf-8')
+    # Keep the preview's outbound-link inventory in step with its new routes.
+    links = subprocess.run(
+        [sys.executable, str(output / 'scripts/gen_links.py')],
+        cwd=output, check=True, capture_output=True, text=True,
+    )
+    (output / 'LINKS.md').write_text(links.stdout, encoding='utf-8')
     print('Materialized ' + str(len(articles)) + ' articles by ' + str(len(authors)) + ' authors; preview: ' + args.output)
 
 if __name__ == '__main__':

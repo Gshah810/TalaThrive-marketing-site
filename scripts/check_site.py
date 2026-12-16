@@ -190,21 +190,10 @@ def check_links_md():
         fail('links-md', 'LINKS.md is stale; run `python3 scripts/gen_links.py > LINKS.md` and commit')
 
 def check_article_materializer():
-    # The materializer rewrites LINKS.md and the stories listing in the source
-    # tree even when it builds a preview. Put them back afterwards, so running
-    # this check never edits the files it checks: otherwise a stale LINKS.md is
-    # silently regenerated here and passes the next run while still uncommitted.
-    kept = {p: open(p, 'rb').read() for p in ('LINKS.md', 'stories/index.html')}
-    try:
-        result = subprocess.run([sys.executable, 'scripts/test_article_materializer.py'],
-                                capture_output=True, text=True)
-    finally:
-        for p, data in kept.items():
-            with open(p, 'rb') as fh:
-                if fh.read() == data:
-                    continue
-            with open(p, 'wb') as fh:
-                fh.write(data)
+    # The materializer writes only into its preview directory, and the test
+    # itself fails if the source tree changes, so this never edits source files.
+    result = subprocess.run([sys.executable, 'scripts/test_article_materializer.py'],
+                            capture_output=True, text=True)
     if result.returncode != 0:
         fail('articles', f'Article materializer regression checks failed:\n{result.stderr.strip()}')
 
